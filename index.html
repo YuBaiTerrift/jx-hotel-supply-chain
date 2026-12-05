@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#132238" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="江西酒店供应链服务中心 — 覆盖酒店筹建施工、开业筹备与日常运营 58 大采购品类，严选省内头部源头厂商，全省 2 小时快速响应。" />
+  <meta property="og:title" content="江西酒店供应链服务中心" />
+  <meta property="og:description" content="开酒店找源头厂家，一处配齐更省心。全省 60+ 优选厂商库，17 家主力严选，本地 2 小时服务响应。" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo-badge.png" />
+  <title>江西酒店供应链服务中心 — 酒店源头集采与全周期服务平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandLogoTrigger" role="button" tabindex="0" aria-label="江西酒店供应链服务中心，点击弹出扫码访问卡片">
+        <img src="assets/logo.png" alt="江西酒店供应链服务中心" class="brand-logo" width="44" height="44" />
+        <div class="brand-text">
+          <span class="brand-title">江西酒店供应链服务中心</span>
+          <span class="brand-sub">省内头部源头厂商严选 · 本地 2 小时响应</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link active" href="#stages">按环节找厂家</a>
+        <a class="nav-link" href="#suppliers">严选头部厂商</a>
+        <a class="nav-link" href="#mall">严选好物</a>
+        <a class="nav-link" href="#ecosystem">经营与人才</a>
+        <a class="nav-link" href="#lead">登记需求</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="openQrBtn" type="button" aria-label="扫码进入官网">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+          <span>扫码访问</span>
+        </button>
+
+        <button class="btn btn-outline cart-trigger desktop-only" id="openCartBtn" type="button">
+          <span>采购清单</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <a class="btn btn-primary desktop-only" href="tel:18707050052">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>187 0705 0052</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileCartBtn" type="button" aria-label="查看采购清单">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手机端顶部顺手快捷锚点 -->
+    <nav class="mobile-quick-nav" aria-label="手机端快捷入口">
+      <div class="mobile-quick-nav-inner">
+        <a class="mq-pill active" href="#stages">找源头厂</a>
+        <a class="mq-pill" href="#suppliers">17家严选</a>
+        <a class="mq-pill" href="#mall">严选好物</a>
+        <a class="mq-pill" href="#cinemaCalc">影音房测算</a>
+        <a class="mq-pill" href="#ecosystem">转让与招聘</a>
+        <a class="mq-pill" href="#lead">登记需求</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 首屏 Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-status">
+            <span class="pulse-dot"></span>
+            <span>覆盖江西 11 设区市 · 同类优推 · 全程跟进交付</span>
+          </div>
+          <h1 class="hero-title">
+            开酒店找源头厂家，<br />
+            <span class="gold-accent">一处配齐更省心</span>
+          </h1>
+          <p class="hero-desc">
+            围绕酒店筹建施工、开业筹备与日常运营三大阶段，严选江西本地综合实力靠前的源头厂商。成熟品类直接对接主力厂家，定制需求从 60 余家备选库按需匹配，从看样比价到进场售后由客户经理全程跟进。
+          </p>
+
+          <div class="search-shell">
+            <div class="search-box">
+              <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="globalSearch" class="search-input" placeholder="搜品类或厂家：布草、护墙板、中央空调、投影、洗涤…" autocomplete="off" />
+              <button type="button" id="searchClear" class="search-clear" aria-label="清空搜索">×</button>
+              <button type="button" id="searchGo" class="search-btn">搜索</button>
+            </div>
+            <div class="search-dropdown" id="searchDropdown" role="listbox"></div>
+          </div>
+
+          <div class="hot-tags">
+            <span class="hot-label">常搜品类：</span>
+            <button type="button" class="hot-chip" data-query="布草">酒店布草</button>
+            <button type="button" class="hot-chip" data-query="护墙板">阻燃护墙板</button>
+            <button type="button" class="hot-chip" data-query="空调">中央空调</button>
+            <button type="button" class="hot-chip" data-query="厨房">商用厨具</button>
+            <button type="button" class="hot-chip" data-query="投影">影音房投影</button>
+            <button type="button" class="hot-chip" data-query="洗涤">布草洗涤</button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-gold" href="#stages">按施工环节找厂家</a>
+            <a class="btn btn-ghost-light" href="#lead">提交采购清单</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" id="heroPanel">
+          <div class="hp-head">
+            <div class="hp-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>平台实地核验数据</span>
+            </div>
+            <button type="button" class="hp-qr-mini" id="heroQrBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+              <span>手机扫码看</span>
+            </button>
+          </div>
+
+          <div class="metrics-grid" id="metricsGrid"></div>
+
+          <div class="hp-foot">
+            平台先验厂、客户经理统一对接报价与看样；工程及日常补货如遇交期或质量偏差，由服务中心出面协调处理。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 四大服务保障 -->
+    <div class="container pillars-wrap">
+      <div class="pillars-grid reveal" id="pillarsGrid"></div>
+    </div>
+
+    <!-- 按环节找供应商 -->
+    <section class="section" id="stages">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <h2 class="sec-title">从筹建到日常运营，58 大采购品类按阶段归类</h2>
+            <p class="sec-desc">按酒店工程施工、开业物资进场与日常经营补货三大阶段梳理完毕。点击任意品类即可查看主力严选厂家详情，或直接加入您的采购询价清单。</p>
+          </div>
+          <a class="sec-link" href="#lead">未找到所需品类？直接登记 →</a>
+        </div>
+
+        <div class="tabs-bar" id="stageTabs" role="tablist" aria-label="采购阶段筛选">
+          <div class="tab-slider" id="stageSlider"></div>
+          <button type="button" class="tab-btn active" data-stage="all" role="tab">全部阶段 (58)</button>
+          <button type="button" class="tab-btn" data-stage="build" role="tab">筹建施工期 (25)</button>
+          <button type="button" class="tab-btn" data-stage="open" role="tab">开业筹备期 (20)</button>
+          <button type="button" class="tab-btn" data-stage="operate" role="tab">日常运营期 (13)</button>
+        </div>
+
+        <div id="stagesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 17 家严选头部厂商 -->
+    <section class="section section-alt" id="suppliers">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <h2 class="sec-title">江西严选头部源头厂商</h2>
+            <p class="sec-desc">从工厂产能、江西本地酒店实装案例、含税报价竞争力及售后响应速度综合核验，每个成熟品类优先推荐主力合作厂商。</p>
+          </div>
+          <div class="track-arrows">
+            <button type="button" class="circle-btn" id="supPrev" aria-label="向左查看厂商">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="circle-btn" id="supNext" aria-label="向右查看厂商">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="tabs-bar" id="supplierTabs" role="tablist" aria-label="厂商阶段筛选">
+          <div class="tab-slider" id="supplierSlider"></div>
+          <button type="button" class="tab-btn active" data-sup-stage="all" role="tab">全部严选 (17)</button>
+          <button type="button" class="tab-btn" data-sup-stage="build" role="tab">工程硬装</button>
+          <button type="button" class="tab-btn" data-sup-stage="open" role="tab">开业筹备</button>
+          <button type="button" class="tab-btn" data-sup-stage="operate" role="tab">运营补货</button>
+        </div>
+
+        <div class="supplier-track" id="supplierTrack"></div>
+      </div>
+    </section>
+
+    <!-- 严选好物 + 影音房测算 -->
+    <section class="section" id="mall">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <h2 class="sec-title">严选好物 · 明码直采与整店集采</h2>
+            <p class="sec-desc">酒店高频常购商品集中展示。标准套餐明码直采，整店大宗配置按房量与图纸核算阶梯价，支持对公结算与专票开具。</p>
+          </div>
+          <button type="button" class="sec-link" id="openCartFromMall">查看已选清单 →</button>
+        </div>
+
+        <div class="tabs-bar" id="mallTabs" role="tablist" aria-label="商品分类">
+          <div class="tab-slider" id="mallSlider"></div>
+          <button type="button" class="tab-btn active" data-cat="全部" role="tab">全部好物 (8)</button>
+          <button type="button" class="tab-btn" data-cat="影音智能" role="tab">影音智能</button>
+          <button type="button" class="tab-btn" data-cat="布草洗护" role="tab">布草洗护</button>
+          <button type="button" class="tab-btn" data-cat="机电厨房" role="tab">机电厨房</button>
+        </div>
+
+        <div class="mall-grid" id="mallGrid"></div>
+
+        <!-- 影音房升级互动预算测算 -->
+        <div class="cinema-calc reveal" id="cinemaCalc">
+          <div>
+            <div class="stage-badge">携程臻影 · 酒店影音房明码专案</div>
+            <h3 style="font-family: var(--font-serif); font-size: clamp(20px, 2.2vw, 26px); margin-bottom: 6px;">把普通标间升级为高溢价影音房</h3>
+            <p style="font-size: 13.8px; color: rgba(240,244,250,0.85);">整套含全封闭光机投影仪、抗光幕布、定制吊架及上门安装调试，支持先做 1 间样板房实测效果再安排批量进场。</p>
+
+            <div class="calc-model-group" id="calcModels">
+              <button type="button" class="calc-model-btn active" data-price="1980" data-name="臻影 Y5-lite 基础套装">
+                <strong>Y5-lite 基础套装 · ¥1,980/套</strong>
+                <span>原生 1080P · 全封闭光机 · 自动对焦</span>
+              </button>
+              <button type="button" class="calc-model-btn" data-price="2180" data-name="臻影 Y8-BLOCK III 升级套装">
+                <strong>Y8-BLOCK III 升级款 · ¥2,180/套</strong>
+                <span>1.3:1 投射比 · 自动避障幕布对齐 · 双5W音腔</span>
+              </button>
+            </div>
+
+            <div class="range-row">
+              <span>计划改造影音房数量</span>
+              <strong style="color: var(--gold-300); font-size: 16px;"><span id="roomCountLabel">15</span> 间</strong>
+            </div>
+            <input type="range" id="roomRange" class="range-input" min="1" max="80" value="15" />
+          </div>
+
+          <div class="calc-result-box">
+            <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">按公开直采价预估整套含装预算</div>
+            <div class="calc-total" id="calcTotal">¥29,700</div>
+            <div style="font-size: 13px; color: var(--text-sub); margin-bottom: 16px;" id="calcBreakdown">
+              臻影 Y5-lite 基础套装 × 15 间（含幕布、支架与安装）
+            </div>
+            <button type="button" class="btn btn-primary" style="width: 100%; min-height: 46px;" id="addCinemaToCart">
+              将该影音房配置加入采购清单
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四步采购流程 -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <h2 class="sec-title">四步对接，省去多头跑厂</h2>
+            <p class="sec-desc">无论是整店筹建打包对接，还是单品类急需补货，均可按清晰流程高效落地。</p>
+          </div>
+          <a class="sec-link" href="#lead">立即登记采购需求 →</a>
+        </div>
+        <div class="steps-grid reveal" id="stepsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 延伸协同服务：物业合作 / 酒店人才 / 供应商入驻 -->
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <h2 class="sec-title">酒店经营协同服务</h2>
+            <p class="sec-desc">除源头集采外，服务中心同步面向江西酒店业主、职业经理人及优质源头厂商提供务实对接通道。</p>
+          </div>
+        </div>
+
+        <div class="tabs-bar" id="ecoTabs" role="tablist" aria-label="行业协同服务">
+          <div class="tab-slider" id="ecoSlider"></div>
+          <button type="button" class="tab-btn active" data-eco="coop" role="tab">物业转让与合作</button>
+          <button type="button" class="tab-btn" data-eco="talent" role="tab">店长与人才对接</button>
+          <button type="button" class="tab-btn" data-eco="vendor" role="tab">源头厂商入驻</button>
+        </div>
+
+        <div class="eco-panel reveal" id="ecoPanel"></div>
+      </div>
+    </section>
+
+    <!-- 合作酒店品牌墙 -->
+    <section class="section section-alt" id="clients">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <h2 class="sec-title">累计服务江西 3000+ 酒店与精品民宿</h2>
+            <p class="sec-desc">涵盖主流连锁加盟门店、区域特色单体酒店及文旅度假民宿，持续提供筹建与日常运营供货支持。</p>
+          </div>
+        </div>
+        <div class="clients-grid reveal" id="clientsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 采购需求登记 -->
+    <section class="section" id="lead">
+      <div class="container lead-grid">
+        <div class="lead-info-card reveal">
+          <h2>登记采购需求，客户经理半日内对接</h2>
+          <p>
+            填写您的酒店名称、所在城市与急需对接的品类，客户经理将快速为您筛选对应源头厂商，安排寄样看货、上门量房或整店打包报价。
+          </p>
+          <div class="service-perks">
+            <div class="perk-row"><span class="perk-idx">01</span><span>筹建期整店 58 品类分阶段排期采购表</span></div>
+            <div class="perk-row"><span class="perk-idx">02</span><span>同档位酒店装修、暖通与布草参考造价区间</span></div>
+            <div class="perk-row"><span class="perk-idx">03</span><span>主力源头厂免费寄样与样板房实测预约</span></div>
+          </div>
+          <div class="direct-phone-card">
+            <div>
+              <div style="font-size: 12.5px; color: rgba(240,244,250,0.76);">急单直联 · 杨秘书长（微信同号）</div>
+              <div class="direct-phone-num">187 0705 0052</div>
+            </div>
+            <a class="btn btn-gold" href="tel:18707050052">一键拨打</a>
+          </div>
+        </div>
+
+        <form class="lead-form-card reveal" id="leadForm" novalidate>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fHotel">酒店或项目名称 *</label>
+              <input id="fHotel" type="text" placeholder="例如：南昌红谷滩某精品酒店" required />
+            </div>
+            <div class="field">
+              <label for="fCity">所在城市</label>
+              <select id="fCity"></select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fName">您的称呼 *</label>
+              <input id="fName" type="text" placeholder="例如：张总 / 李经理" required />
+            </div>
+            <div class="field">
+              <label for="fPhone">联系电话 *</label>
+              <input id="fPhone" type="tel" inputmode="tel" placeholder="方便客户经理直接联系您" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fStage">当前项目阶段</label>
+              <select id="fStage">
+                <option value="新店筹建装修">新店筹建装修</option>
+                <option value="老店翻新升级">老店翻新升级</option>
+                <option value="开业物资筹备">开业物资筹备</option>
+                <option value="日常运营补货">日常运营补货</option>
+                <option value="经营合作/人才/厂商入驻">经营合作 / 人才 / 厂商入驻</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fRooms">客房规模</label>
+              <select id="fRooms">
+                <option value="30间以内（民宿/小精品）">30 间以内（民宿/精品店）</option>
+                <option value="30-80间（标准单体/连锁）" selected>30 - 80 间（主力商务酒店）</option>
+                <option value="80-150间（中高端酒店）">80 - 150 间（中高端酒店）</option>
+                <option value="150间以上（大型/综合体）">150 间以上（大型酒店）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>需要对接的品类或工种（点击多选，已选 <span id="selectedTagCount">0</span> 项）</label>
+            <div class="tag-selector" id="leadTags"></div>
+          </div>
+
+          <div class="field">
+            <label for="fNote">补充需求</label>
+            <textarea id="fNote" placeholder="例如：预计下月进场装修，需先看阻燃护墙板色卡和 60 间房中央空调方案"></textarea>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-primary">生成采购对接单并复制发送</button>
+            <button type="button" class="btn btn-outline" id="copyWechatBtn">复制微信号 18707050052</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="江西酒店供应链服务中心" />
+            <strong>江西酒店供应链服务中心</strong>
+          </div>
+          <p style="font-size: 13.5px; line-height: 1.75; color: rgba(235,240,248,0.74);">
+            扎根江西酒店行业一线，连接省内实力源头工厂与本地酒店投资人、总经理及工程负责人，让采购比价更清晰，让交付售后有保障。
+          </p>
+        </div>
+
+        <div>
+          <h4>酒店采购服务</h4>
+          <div class="footer-links">
+            <a href="#stages">按施工环节找厂家</a>
+            <a href="#suppliers">17 家严选头部厂商</a>
+            <a href="#mall">严选好物与明码直采</a>
+            <a href="#cinemaCalc">酒店影音房升级测算</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>行业协同通道</h4>
+          <div class="footer-links">
+            <button type="button" data-jump-eco="coop">酒店物业转让与招租</button>
+            <button type="button" data-jump-eco="talent">酒店店长与人才对接</button>
+            <button type="button" data-jump-eco="vendor">源头厂商入驻审核</button>
+            <button type="button" id="footerQrBtn">获取官方扫码访问海报</button>
+          </div>
+        </div>
+
+        <div>
+          <h4>联系服务中心</h4>
+          <div class="footer-links">
+            <a href="tel:18707050052" style="font-size: 17px; font-weight: 700; color: var(--gold-300);">187 0705 0052</a>
+            <span>杨秘书长（微信同号）</span>
+            <span>服务范围：江西省 11 个设区市</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>江西酒店供应链服务中心</span>
+        <span>支持电脑、iPhone、安卓手机、iPad 及折叠屏多端访问</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 手机端底部拇指安全区快捷栏 -->
+  <div class="mobile-dock" aria-label="快捷操作">
+    <a class="btn btn-outline" href="tel:18707050052" style="flex: 1;">电话直联</a>
+    <button type="button" class="btn btn-outline" id="dockCartBtn" style="flex: 0.95;">
+      <span>清单</span>
+      <span class="cart-badge" id="dockCartBadge">0</span>
+    </button>
+    <a class="btn btn-gold" href="#lead" style="flex: 1.25;">登记需求</a>
+  </div>
+
+  <!-- 通用详情弹窗 / 手机端原生抽屉 -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-card" id="detailModalCard" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 扫码访问官网海报弹窗 -->
+  <div class="modal-backdrop" id="qrModal" aria-hidden="true">
+    <div class="modal-card qr-modal-card" role="dialog" aria-modal="true" aria-label="扫码访问官网">
+      <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+      <img src="assets/logo.png" alt="Logo" class="qr-poster-logo" />
+      <div class="qr-poster-title">江西酒店供应链服务中心</div>
+      <div class="qr-frame">
+        <canvas id="qrCanvas" width="220" height="220"></canvas>
+      </div>
+      <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">微信 / 手机相机扫码直达官网</div>
+      <div class="qr-url-pill" id="qrUrlLabel"></div>
+      <div class="qr-actions">
+        <button type="button" class="btn btn-gold" id="downloadPosterBtn">保存高清海报</button>
+        <button type="button" class="btn btn-ghost-light" id="copySiteLinkBtn">复制访问链接</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
