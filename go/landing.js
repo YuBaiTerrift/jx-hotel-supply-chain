@@ -55,13 +55,39 @@
   // Stay on the chosen scene. No timer, scroll trap or scroll-linked loading.
   const pictures=all('.jl-scenes picture');
   let index=0,revision=0,touch;
+  const controls=one('.jl-slide');
+  function prepare(scene){
+    const img=one('img',scene);
+    if(!img.getAttribute('src')&&img.dataset.src)img.src=img.dataset.src;
+    return img;
+  }
+  // Fetch the adjacent scene only when a visitor reaches for a control.
+  for(const button of all('[data-shift]')){
+    const warm=()=>prepare(pictures[(index+Number(button.dataset.shift)+pictures.length)%pictures.length]);
+    button.addEventListener('pointerenter',warm,{passive:true});
+    button.addEventListener('focus',warm);
+  }
   async function shift(step){
     const sequence=++revision;
     index=(index+step+pictures.length)%pictures.length;
-    const next=pictures[index],img=one('img',next);
-    if(!img.getAttribute('src'))img.src=img.dataset.src;
-    if(img.decode)try{await img.decode();}catch{if(!img.naturalWidth)return;}
+    const next=pictures[index],img=prepare(next);
+    controls.setAttribute('aria-busy','true');
+    try{
+      if(img.decode)await img.decode();
+      else if(!img.complete)await new Promise((ok,no)=>{img.addEventListener('load',ok,{once:true});img.addEventListener('error',no,{once:true});});
+    }catch{}
     if(revision!==sequence)return;
+    controls.removeAttribute('aria-busy');
+    if(!img.naturalWidth){
+      if(img.dataset.src)img.removeAttribute('src');
+      index=Math.max(0,pictures.findIndex(pic=>pic.classList.contains('is-current')));
+      const status=document.createElement('span');
+      status.setAttribute('role','status');status.setAttribute('translate','no');
+      status.style.cssText='position:absolute;bottom:100%;left:0;padding:8px 14px;background:#122b40;color:white;border-radius:10px;font-size:14px;';
+      status.textContent=document.documentElement.lang==='en'?'Image unavailable. Try again.':'图片暂未载入，请重试';
+      controls.append(status);setTimeout(()=>status.remove(),2600);
+      return;
+    }
     pictures.forEach(pic=>pic.classList.toggle('is-current',pic===next));
     one('.jl-slide-no').textContent=String(index+1).padStart(2,'0');
     one('.jl-track i').style.transform='translateX('+index*100+'%)';

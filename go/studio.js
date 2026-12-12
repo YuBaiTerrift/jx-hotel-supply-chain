@@ -1,6 +1,6 @@
-import {setupRoom} from './room-controls.js?v=51';
+import {setupRoom} from './room-controls.js?v=52';
 import {connectScroll} from './studio-scrub.js?v=46';
-import {directory,projectLink} from './studio-links.js?v=51';
+import {directory,projectLink} from './studio-links.js?v=52';
 
 import {modules,cities,details,phases,phaseAt,parseView,shareURL,stepFrame,limitFrame,LAST,speedFor} from './studio-core.js?v=51';
 const loadScene=[
