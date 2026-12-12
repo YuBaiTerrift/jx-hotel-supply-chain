@@ -462,7 +462,14 @@ const craftStyle=`
 .sc44 .sc44-load:empty{display:none}
 .sc44 .sc44-brand{position:absolute;top:var(--sc44-y,25%);left:var(--sc44-x,70%);transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;padding:0 11px 0 13px;box-sizing:border-box;height:34px;max-width:min(44%,210px);min-width:64px;border-radius:32px;color:#fffaf0;text-decoration:none;background:#102034cc;border:1px solid #fff5;box-shadow:0 4px 17px #06152926;white-space:nowrap;line-height:1;font-size:clamp(12px,2cqw,14px);cursor:pointer;touch-action:manipulation}
 .sc44 .sc44-brand:before{content:"";position:absolute;inset:-6px -1px}
-.sc44 .sc44-brand span{overflow:hidden;text-overflow:ellipsis}
+/* Explicit columns keep Safari from charging an extra flex gap for
+   the absolutely positioned hit area. Long company names may wrap. */
+.sc44 .sc44-brand{display:grid;grid-template-columns:7px minmax(0,1fr) 14px;gap:5px;width:max-content;max-width:min(45%,238px);min-height:36px;height:auto;line-height:1.22;padding:5px 9px;white-space:normal;text-align:left}
+.sc44 .sc44-brand span{min-width:0;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;padding-inline-end:1px}
+@container (max-width:355px){
+ .sc44 .sc44-brand{grid-template-columns:minmax(0,1fr) 13px;gap:3px;min-width:61px;padding:4px 7px}
+ .sc44 .sc44-brand i{display:none}
+}
 .sc44 .sc44-brand i{position:relative;flex:0 0 7px;height:7px;background:#ffdb93;border-radius:50%;box-shadow:0 0 8px #ffc661ad}
 .sc44 .sc44-brand i:after{content:"";position:absolute;inset:-4px;border:1px solid #f9d991ad;border-radius:50%}
 .sc44 .sc44-brand svg{flex:none;width:14px;height:14px}

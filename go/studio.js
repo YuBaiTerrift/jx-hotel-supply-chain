@@ -6,7 +6,7 @@ import {modules,cities,details,phases,phaseAt,parseView,shareURL,stepFrame,limit
 const loadScene=[
  ()=>import('./studio-suite.js?v=54'),
  ()=>import('./studio-region.js?v=54'),
- ()=>import('./studio-craft.js?v=54')
+ ()=>import('./studio-craft.js?v=56')
 ];
 function startStudio(){
  const get=id=>document.getElementById(id),root=get('main'),host=get('stHost'),layout=root.querySelector('.st-layout');
