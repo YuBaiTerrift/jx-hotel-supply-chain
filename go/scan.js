@@ -33,7 +33,9 @@
    for(const a of all('[data-download]'))a.href='/jx-hotel-supply-chain/go/assets/qr/mobile/'+a.dataset.download+label('','-en')+(a.download.endsWith('svg')?'.svg':'.png');
    q('#qPDF').download='Jiangxi-Hotel-QR-A4'+label('','-en')+'.pdf';
    q('#qPDF').href='/jx-hotel-supply-chain/go/assets/qr/mobile/'+q('#qPDF').download;
-   q('.matrix').src=q('a[data-download="site-qr"]').href;
+   const image=q('.matrix'),previous=image.src;
+   image.src=image.dataset.alternate||q('a[data-download="site-qr"]').href;
+   image.dataset.alternate=previous;
    const canonical=q('link[rel=canonical]');if(canonical)canonical.href=location.href;
    q('meta[name=description]').content=label('扫码直达江西酒店供应链服务中心官网首页，下载中英文二维码与打印立牌。','Open the Jiangxi Hotel Supply Chain website or download its QR code, poster or A4 sign.');
    q('.matrix').alt=label('江西酒店供应链官网二维码','Website QR code');
