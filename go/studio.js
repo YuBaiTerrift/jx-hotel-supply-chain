@@ -1,11 +1,11 @@
 import {sceneNote} from './studio-story.js?v=58';
-import {setupRoom} from './room-controls.js?v=58';
+import {setupRoom} from './room-controls.js?v=60';
 import {connectScroll} from './studio-scrub.js?v=58';
 import {directory,projectLink} from './studio-links.js?v=52';
 
 import {modules,cities,details,phases,chapterDurations,phaseAt,parseView,shareURL,stepFrame,limitFrame,LAST,speedFor} from './studio-core.js?v=58';
 const loadScene=[
- ()=>import('./studio-suite.js?v=59'),
+ ()=>import('./studio-suite.js?v=60'),
  ()=>import('./studio-region.js?v=58'),
  ()=>import('./studio-craft.js?v=58')
 ];
@@ -63,10 +63,16 @@ function startStudio(){
  const phaseKey=()=>chapter===0?'suite':chapter===1?'region':active();
  const prefersStill=()=>settings.matches||navigator.connection?.saveData===true;
  const current=()=>list.find(o=>o.id===active());
+ let feedback=null;
+ function clearNotice(){
+   clearTimeout(noticeId);feedback=null;
+   const el=get('stMessage');el.hidden=true;el.textContent='';
+ }
  const show=(s)=>{
    const el=get('stMessage');clearTimeout(noticeId);
-   el.textContent=s;el.hidden=false;
-   noticeId=setTimeout(()=>el.hidden=true,3300);
+   feedback=typeof s==='function'?s:null;
+   el.textContent=feedback?feedback():s;el.hidden=false;
+   noticeId=setTimeout(clearNotice,2400);
  };
  function animateIn(el){
    if(!prefersStill()&&el.animate)el.animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.21,.78,.25,1)'});
@@ -149,7 +155,7 @@ function startStudio(){
    refreshChoice();return true;
  }
  function attach(){
-   if(chapter===1){chosenCity=active();if(setCity())show(current().label+say('已设为项目城市。',' selected.'));return;}
+   if(chapter===1){chosenCity=active();if(setCity())show(()=>current().label+say('已设为项目城市。',' selected.'));return;}
    controls.attach();
  }
  function updateLevel(){
@@ -362,7 +368,7 @@ function startStudio(){
  function stream(index,f){
    const next=Math.min(2,index);
    if(next!==chapter){
-     chapter=next;positions[next]=f;replaceChapter();mount(false,true);
+     clearNotice();chapter=next;positions[next]=f;replaceChapter();mount(false,true);
    }else if(positions[chapter]!==f){positions[chapter]=f;draw();}
    clearTimeout(saveTimer);saveTimer=window.setTimeout(saveView,175);
  }
@@ -384,7 +390,7 @@ function startStudio(){
  }
  function changeMode(next,edit=false){
    if(next===isTour)return;
-   pauseMotion();clearTimeout(saveTimer);
+   clearNotice();pauseMotion();clearTimeout(saveTimer);
    if(scrub){scrub.destroy();scrub=null;}
    isTour=next;
    root.classList.toggle('st-practical',!isTour);
@@ -405,7 +411,7 @@ function startStudio(){
    });
  }
  function switchScene(index,record=true){
-   pauseMotion();
+   clearNotice();pauseMotion();
    if(index!==chapter||!scene){
      chapter=index;
      if(record)positions[chapter]=0;
@@ -507,6 +513,7 @@ function startStudio(){
    const next=e.detail.language==='en';
    if(next===en)return;
    en=next;
+   if(feedback)get('stMessage').textContent=feedback();else clearNotice();
    list=makeList();
    if(get('stPick').open)optionList();
    links.refresh();

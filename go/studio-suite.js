@@ -1,7 +1,13 @@
 // The host supplies a single playback clock for the full showroom.
 const LAST=1080-1;
 const plotted={"overview1":{"linen":[0.346191,0.563232],"light":[0.578125,0.400635],"smart":[0.659912,0.674561],"wallpanel":[0.358887,0.300293],"deco":[0.372803,0.752197],"energy":[0.645752,0.300293],"pipes":[0.543213,0.765381],"stone":[0.748535,0.538086],"projection":[0.497314,0.382813],"robot":[0.566406,0.723633],"kitchen":[0.12915,0.558594],"elevator":[0.897949,0.470459],"pms":[0.417969,0.637207],"wash":[0.78418,0.519043],"laundry":[0.293457,0.408691],"health":[0.208984,0.62085],"mep":[0.350342,0.227051],"glass":[0.193848,0.363525],"art":[0.459229,0.281006],"tv":[0.626221,0.36084]},"bed1":{"linen":[0.408691,0.559326],"light":[0.703613,0.316895],"smart":[0.930664,0.843994],"wallpanel":[0.34668,0.145264],"deco":[0.499023,0.942871],"energy":[0.818848,0.217285],"pipes":[0.715088,0.883789],"stone":[0.959473,0.483887],"projection":[0.647217,0.415039],"robot":[0.796387,0.917236],"kitchen":[0.117676,0.679199],"elevator":[1.179688,0.390381],"pms":[0.560791,0.789795],"wash":[1.017578,0.467773],"laundry":[0.26709,0.313721],"health":[0.249512,0.776611],"mep":[0.37793,0.135986],"glass":[0.149658,0.318115],"art":[0.503906,0.13208],"tv":[0.758789,0.235352]},"lights1":{"linen":[0.30835,0.585205],"light":[0.580811,0.420166],"smart":[0.618408,0.70166],"wallpanel":[0.360596,0.310303],"deco":[0.3125,0.786133],"energy":[0.646484,0.301514],"pipes":[0.513428,0.817871],"stone":[0.762695,0.581543],"projection":[0.463867,0.376465],"robot":[0.515625,0.754395],"kitchen":[0.060303,0.563965],"elevator":[0.924072,0.508057],"pms":[0.363525,0.656494],"wash":[0.798584,0.558838],"laundry":[0.281738,0.42749],"health":[0.139893,0.633057],"mep":[0.330322,0.210938],"glass":[0.1604,0.362793],"art":[0.464355,0.287842],"tv":[0.640381,0.381104]},"layers1":{"linen":[0.329102,0.500488],"light":[0.544678,0.298584],"smart":[0.616699,0.686279],"wallpanel":[0.480469,0.247803],"deco":[0.412842,0.678467],"energy":[0.644287,0.282471],"pipes":[0.449463,0.818848],"stone":[0.721191,0.546387],"projection":[0.481201,0.407471],"robot":[0.583984,0.705078],"kitchen":[0.189941,0.49292],"elevator":[0.816406,0.512207],"pms":[0.392334,0.575195],"wash":[0.752686,0.515381],"laundry":[0.331299,0.31958],"health":[0.251465,0.556641],"mep":[0.407471,0.172119],"glass":[0.320068,0.263916],"art":[0.501221,0.215088],"tv":[0.643555,0.391602]},"top1":{"linen":[0.388428,0.505859],"light":[0.556641,0.384033],"smart":[0.615967,0.793457],"wallpanel":[0.397705,0.199463],"deco":[0.407715,0.71582],"energy":[0.605713,0.419434],"pipes":[0.531494,0.660645],"stone":[0.68042,0.480225],"projection":[0.498047,0.541992],"robot":[0.548096,0.793457],"kitchen":[0.230957,0.532959],"elevator":[0.788818,0.499756],"pms":[0.44043,0.681885],"wash":[0.706299,0.5],"laundry":[0.350098,0.261963],"health":[0.288818,0.612549],"mep":[0.391357,0.305908],"glass":[0.277832,0.309326],"art":[0.470459,0.247559],"tv":[0.591553,0.338623]},"overview2":{"linen":[0.406006,0.579346],"light":[0.578125,0.400635],"smart":[0.659912,0.674561],"wallpanel":[0.358887,0.300293],"deco":[0.372803,0.752197],"energy":[0.645752,0.300293],"pipes":[0.543213,0.765381],"stone":[0.748535,0.538086],"projection":[0.497314,0.382813],"robot":[0.566406,0.723633],"kitchen":[0.12915,0.558594],"elevator":[0.897949,0.470459],"pms":[0.417969,0.637207],"wash":[0.78418,0.519043],"laundry":[0.293457,0.408691],"health":[0.208984,0.62085],"mep":[0.350342,0.227051],"glass":[0.193848,0.363525],"art":[0.459229,0.281006],"tv":[0.626221,0.36084]},"bed2":{"linen":[0.500244,0.581787],"light":[0.703613,0.316895],"smart":[0.930664,0.843994],"wallpanel":[0.34668,0.145264],"deco":[0.499023,0.942871],"energy":[0.818848,0.217285],"pipes":[0.715088,0.883789],"stone":[0.959473,0.483887],"projection":[0.647217,0.415039],"robot":[0.796387,0.917236],"kitchen":[0.117676,0.679199],"elevator":[1.179688,0.390381],"pms":[0.560791,0.789795],"wash":[1.017578,0.467773],"laundry":[0.26709,0.313721],"health":[0.249512,0.776611],"mep":[0.37793,0.135986],"glass":[0.149658,0.318115],"art":[0.503906,0.13208],"tv":[0.758789,0.235352]},"lights2":{"linen":[0.371338,0.604004],"light":[0.580811,0.420166],"smart":[0.618408,0.70166],"wallpanel":[0.360596,0.310303],"deco":[0.3125,0.786133],"energy":[0.646484,0.301514],"pipes":[0.513428,0.817871],"stone":[0.762695,0.581543],"projection":[0.463867,0.376465],"robot":[0.515625,0.754395],"kitchen":[0.060303,0.563965],"elevator":[0.924072,0.508057],"pms":[0.363525,0.656494],"wash":[0.798584,0.558838],"laundry":[0.281738,0.42749],"health":[0.139893,0.633057],"mep":[0.330322,0.210938],"glass":[0.1604,0.362793],"art":[0.464355,0.287842],"tv":[0.640381,0.381104]},"layers2":{"linen":[0.359619,0.522217],"light":[0.544678,0.298584],"smart":[0.616699,0.686279],"wallpanel":[0.480469,0.247803],"deco":[0.412842,0.678467],"energy":[0.644287,0.282471],"pipes":[0.449463,0.818848],"stone":[0.721191,0.546387],"projection":[0.481201,0.407471],"robot":[0.583984,0.705078],"kitchen":[0.189941,0.49292],"elevator":[0.816406,0.512207],"pms":[0.392334,0.575195],"wash":[0.752686,0.515381],"laundry":[0.331299,0.31958],"health":[0.251465,0.556641],"mep":[0.407471,0.172119],"glass":[0.320068,0.263916],"art":[0.501221,0.215088],"tv":[0.643555,0.391602]},"top2":{"linen":[0.431885,0.536377],"light":[0.556641,0.384033],"smart":[0.615967,0.793457],"wallpanel":[0.397705,0.199463],"deco":[0.407715,0.71582],"energy":[0.605713,0.419434],"pipes":[0.531494,0.660645],"stone":[0.68042,0.480225],"projection":[0.498047,0.541992],"robot":[0.548096,0.793457],"kitchen":[0.230957,0.532959],"elevator":[0.788818,0.499756],"pms":[0.44043,0.681885],"wash":[0.706299,0.5],"laundry":[0.350098,0.261963],"health":[0.288818,0.612549],"mep":[0.391357,0.305908],"glass":[0.277832,0.309326],"art":[0.470459,0.247559],"tv":[0.591553,0.338623]}};
-const studyFile=k=>new URL('./assets/sourcing/study-'+k+'.webp?v=58',import.meta.url).href;
+// Keep the opening frame on both hosts. The other HD stops share one
+// public distribution with the film. The local mesh works with no network.
+const studyFile=k=>{
+  const remote=!window.JXPublicMobile&&!k.startsWith('overview');
+  const base=remote?'https://yubaiterrift.github.io/jx-hotel-supply-chain/go/':import.meta.url;
+  return new URL('./assets/sourcing/study-'+k+'.webp?v=58',base).href;
+};
 const css=`
 .ss44-layer{position:absolute;inset:0;isolation:isolate;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-tap-highlight-color:transparent}
 .ss44-layer.is-drag{cursor:grabbing}
@@ -164,7 +170,7 @@ export function createScene(host,ctx){
   layer.tabIndex=0;
   const style=elem('style','',layer);style.textContent=css;
   const poster=elem('div','ss44-photo',layer);
-  const image=elem('img','',poster);image.alt='';image.draggable=false;
+  const image=elem('img','',poster);image.alt='';image.referrerPolicy='no-referrer';image.draggable=false;
   const previews=window.JXRoomPreviews||{};
   const sources=new Map();
   let wanted='overview1';
@@ -174,7 +180,7 @@ export function createScene(host,ctx){
     if(previews[name]&&!sources.get(name)?.naturalWidth)image.src=previews[name];
     if(sources.get(name)?.naturalWidth){if(image.src!==source)image.src=source;return;}
     if(sources.has(name))return;
-    const photo=new Image();
+    const photo=new Image();photo.referrerPolicy='no-referrer';
     sources.set(name,photo);photo.decoding='async';photo.fetchPriority=previews[name]?'low':'auto';
     photo.onload=async()=>{
       try{await photo.decode?.()}catch{}
@@ -359,7 +365,7 @@ export function createScene(host,ctx){
   function prime(name,slot=beds){
     const key=name+slot;
     if(!name||sources.has(key)||quiet())return;
-    const p=new Image();p.decoding='async';p.fetchPriority='low';sources.set(key,p);
+    const p=new Image();p.referrerPolicy='no-referrer';p.decoding='async';p.fetchPriority='low';sources.set(key,p);
     p.onload=()=>{if(wanted===key&&!disposed){image.src=p.src;last='';if(!host.hidden)draw()}};
     p.onerror=()=>sources.delete(key);
     p.src=studyFile(key);
@@ -425,7 +431,7 @@ export function createScene(host,ctx){
   function warmSheet(){
     if(desired===beds||disposed||navigator.connection?.saveData)return;
     const slot=desired=beds,source=new Image();
-    source.decoding='async';
+    source.decoding='async';source.referrerPolicy='no-referrer';source.crossOrigin='anonymous';
     const ready=new Promise((ok,no)=>{source.onload=async()=>{try{await source.decode?.()}catch{}ok()};source.onerror=no;});
     source.src=studyFile('motion'+slot);
     Promise.all([import('./room-keyframes.js?v=58'),ready]).then(([info])=>{

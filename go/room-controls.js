@@ -176,7 +176,7 @@ export function setupRoom(api){
       }
       if(result.state==='saved'){
         confirmed.set(identity(row),row.notes.zh);
-        api.show(api.partLabel(row.slug,api.en())+' × '+row.qty+' '+projectUnits(row.unit,row.qty,api.en())+bi(' 已保存到清单',' saved to your list'));
+        api.show(()=>api.partLabel(row.slug,api.en())+' × '+row.qty+' '+projectUnits(row.unit,row.qty,api.en())+bi(' 已保存到清单',' saved to your list'));
       }else api.show(bi('未能保存，请检查数量和浏览器存储。','Could not save. Check the quantity and device storage.'));
     }catch{api.show(bi('未能加入清单，请保持本页并重试。','Could not save. Keep this page open and retry.'))}
     finally{busy=false;add.removeAttribute('aria-busy');paint();}
