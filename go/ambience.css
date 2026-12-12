@@ -1,0 +1,1 @@
+body>canvas.jx-air{position:fixed;inset:0;pointer-events:none!important;-webkit-user-select:none;user-select:none;width:100%;height:100%;z-index:5;display:block;contain:strict;view-transition-name:none}body.st-expanded>canvas.jx-air{z-index:61}@media(prefers-reduced-motion:reduce),print,(forced-colors:active){body>canvas.jx-air{display:none}}
