@@ -1,7 +1,7 @@
 // The host supplies a single playback clock for the full showroom.
 const LAST=1080-1;
-const plotted={"overview1":{"deco":[0.37277,0.75188],"smart":[0.65989,0.67422],"pipes":[0.5433,0.76515],"stone":[0.74851,0.53802],"elevator":[0.89802,0.47053],"light":[0.57802,0.40068],"energy":[0.64563,0.30058],"wallpanel":[0.35888,0.30062],"linen":[0.34628,0.56311],"kitchen":[0.12914,0.5585],"pms":[0.41788,0.63707],"robot":[0.56637,0.72339],"wash":[0.78423,0.51897],"laundry":[0.29338,0.40876],"health":[0.20907,0.62077],"mep":[0.35023,0.22744],"glass":[0.1938,0.36376],"art":[0.45915,0.28135],"tv":[0.62617,0.36101],"projection":[0.49728,0.38308]},"top1":{"deco":[0.40756,0.71575],"smart":[0.61616,0.79358],"pipes":[0.53146,0.66056],"stone":[0.68055,0.48028],"elevator":[0.78917,0.49965],"light":[0.55668,0.3841],"energy":[0.60581,0.41945],"wallpanel":[0.39747,0.19947],"linen":[0.38832,0.50596],"kitchen":[0.23056,0.53292],"pms":[0.44034,0.68182],"robot":[0.54822,0.79346],"wash":[0.7065,0.49994],"laundry":[0.34988,0.26199],"health":[0.28863,0.61252],"mep":[0.39118,0.3058],"glass":[0.27754,0.30927],"art":[0.47032,0.24765],"tv":[0.59166,0.33874],"projection":[0.49803,0.5419]},"layers1":{"deco":[0.42747,0.68869],"smart":[0.68592,0.63004],"pipes":[0.48631,0.82781],"stone":[0.73426,0.48572],"elevator":[0.83412,0.42933],"light":[0.50889,0.26663],"energy":[0.63945,0.21406],"wallpanel":[0.39109,0.25041],"linen":[0.32605,0.51886],"kitchen":[0.1652,0.54125],"pms":[0.41721,0.57528],"robot":[0.64872,0.66105],"wash":[0.77447,0.44168],"laundry":[0.2672,0.35507],"health":[0.25311,0.58752],"mep":[0.35394,0.15869],"glass":[0.22999,0.29719],"art":[0.43216,0.20274],"tv":[0.62538,0.34321],"projection":[0.50371,0.36902]},"overview2":{"deco":[0.37277,0.75188],"smart":[0.65989,0.67422],"pipes":[0.5433,0.76515],"stone":[0.74851,0.53802],"elevator":[0.89802,0.47053],"light":[0.57802,0.40068],"energy":[0.64563,0.30058],"wallpanel":[0.35888,0.30062],"linen":[0.40603,0.57916],"kitchen":[0.12914,0.5585],"pms":[0.41788,0.63707],"robot":[0.56637,0.72339],"wash":[0.78423,0.51897],"laundry":[0.29338,0.40876],"health":[0.20907,0.62077],"mep":[0.35023,0.22744],"glass":[0.1938,0.36376],"art":[0.45915,0.28135],"tv":[0.62617,0.36101],"projection":[0.49728,0.38308]},"top2":{"deco":[0.40756,0.71575],"smart":[0.61616,0.79358],"pipes":[0.53146,0.66056],"stone":[0.68055,0.48028],"elevator":[0.78917,0.49965],"light":[0.55668,0.3841],"energy":[0.60581,0.41945],"wallpanel":[0.39747,0.19947],"linen":[0.43173,0.53634],"kitchen":[0.23056,0.53292],"pms":[0.44034,0.68182],"robot":[0.54822,0.79346],"wash":[0.7065,0.49994],"laundry":[0.34988,0.26199],"health":[0.28863,0.61252],"mep":[0.39118,0.3058],"glass":[0.27754,0.30927],"art":[0.47032,0.24765],"tv":[0.59166,0.33874],"projection":[0.49803,0.5419]},"layers2":{"deco":[0.42747,0.68869],"smart":[0.68592,0.63004],"pipes":[0.48631,0.82781],"stone":[0.73426,0.48572],"elevator":[0.83412,0.42933],"light":[0.50889,0.26663],"energy":[0.63945,0.21406],"wallpanel":[0.39109,0.25041],"linen":[0.3664,0.53224],"kitchen":[0.1652,0.54125],"pms":[0.41721,0.57528],"robot":[0.64872,0.66105],"wash":[0.77447,0.44168],"laundry":[0.2672,0.35507],"health":[0.25311,0.58752],"mep":[0.35394,0.15869],"glass":[0.22999,0.29719],"art":[0.43216,0.20274],"tv":[0.62538,0.34321],"projection":[0.50371,0.36902]}};
-const studyFile=k=>new URL('./assets/sourcing/study-'+k+'.webp',import.meta.url).href;
+const plotted={"overview1":{"linen":[0.346191,0.563232],"light":[0.578125,0.400635],"smart":[0.659912,0.674561],"wallpanel":[0.358887,0.300293],"deco":[0.372803,0.752197],"energy":[0.645752,0.300293],"pipes":[0.543213,0.765381],"stone":[0.748535,0.538086],"projection":[0.497314,0.382813],"robot":[0.566406,0.723633],"kitchen":[0.12915,0.558594],"elevator":[0.897949,0.470459],"pms":[0.417969,0.637207],"wash":[0.78418,0.519043],"laundry":[0.293457,0.408691],"health":[0.208984,0.62085],"mep":[0.350342,0.227051],"glass":[0.193848,0.363525],"art":[0.459229,0.281006],"tv":[0.626221,0.36084]},"bed1":{"linen":[0.408691,0.559326],"light":[0.703613,0.316895],"smart":[0.930664,0.843994],"wallpanel":[0.34668,0.145264],"deco":[0.499023,0.942871],"energy":[0.818848,0.217285],"pipes":[0.715088,0.883789],"stone":[0.959473,0.483887],"projection":[0.647217,0.415039],"robot":[0.796387,0.917236],"kitchen":[0.117676,0.679199],"elevator":[1.179688,0.390381],"pms":[0.560791,0.789795],"wash":[1.017578,0.467773],"laundry":[0.26709,0.313721],"health":[0.249512,0.776611],"mep":[0.37793,0.135986],"glass":[0.149658,0.318115],"art":[0.503906,0.13208],"tv":[0.758789,0.235352]},"lights1":{"linen":[0.30835,0.585205],"light":[0.580811,0.420166],"smart":[0.618408,0.70166],"wallpanel":[0.360596,0.310303],"deco":[0.3125,0.786133],"energy":[0.646484,0.301514],"pipes":[0.513428,0.817871],"stone":[0.762695,0.581543],"projection":[0.463867,0.376465],"robot":[0.515625,0.754395],"kitchen":[0.060303,0.563965],"elevator":[0.924072,0.508057],"pms":[0.363525,0.656494],"wash":[0.798584,0.558838],"laundry":[0.281738,0.42749],"health":[0.139893,0.633057],"mep":[0.330322,0.210938],"glass":[0.1604,0.362793],"art":[0.464355,0.287842],"tv":[0.640381,0.381104]},"layers1":{"linen":[0.329102,0.500488],"light":[0.544678,0.298584],"smart":[0.616699,0.686279],"wallpanel":[0.480469,0.247803],"deco":[0.412842,0.678467],"energy":[0.644287,0.282471],"pipes":[0.449463,0.818848],"stone":[0.721191,0.546387],"projection":[0.481201,0.407471],"robot":[0.583984,0.705078],"kitchen":[0.189941,0.49292],"elevator":[0.816406,0.512207],"pms":[0.392334,0.575195],"wash":[0.752686,0.515381],"laundry":[0.331299,0.31958],"health":[0.251465,0.556641],"mep":[0.407471,0.172119],"glass":[0.320068,0.263916],"art":[0.501221,0.215088],"tv":[0.643555,0.391602]},"top1":{"linen":[0.388428,0.505859],"light":[0.556641,0.384033],"smart":[0.615967,0.793457],"wallpanel":[0.397705,0.199463],"deco":[0.407715,0.71582],"energy":[0.605713,0.419434],"pipes":[0.531494,0.660645],"stone":[0.68042,0.480225],"projection":[0.498047,0.541992],"robot":[0.548096,0.793457],"kitchen":[0.230957,0.532959],"elevator":[0.788818,0.499756],"pms":[0.44043,0.681885],"wash":[0.706299,0.5],"laundry":[0.350098,0.261963],"health":[0.288818,0.612549],"mep":[0.391357,0.305908],"glass":[0.277832,0.309326],"art":[0.470459,0.247559],"tv":[0.591553,0.338623]},"overview2":{"linen":[0.406006,0.579346],"light":[0.578125,0.400635],"smart":[0.659912,0.674561],"wallpanel":[0.358887,0.300293],"deco":[0.372803,0.752197],"energy":[0.645752,0.300293],"pipes":[0.543213,0.765381],"stone":[0.748535,0.538086],"projection":[0.497314,0.382813],"robot":[0.566406,0.723633],"kitchen":[0.12915,0.558594],"elevator":[0.897949,0.470459],"pms":[0.417969,0.637207],"wash":[0.78418,0.519043],"laundry":[0.293457,0.408691],"health":[0.208984,0.62085],"mep":[0.350342,0.227051],"glass":[0.193848,0.363525],"art":[0.459229,0.281006],"tv":[0.626221,0.36084]},"bed2":{"linen":[0.500244,0.581787],"light":[0.703613,0.316895],"smart":[0.930664,0.843994],"wallpanel":[0.34668,0.145264],"deco":[0.499023,0.942871],"energy":[0.818848,0.217285],"pipes":[0.715088,0.883789],"stone":[0.959473,0.483887],"projection":[0.647217,0.415039],"robot":[0.796387,0.917236],"kitchen":[0.117676,0.679199],"elevator":[1.179688,0.390381],"pms":[0.560791,0.789795],"wash":[1.017578,0.467773],"laundry":[0.26709,0.313721],"health":[0.249512,0.776611],"mep":[0.37793,0.135986],"glass":[0.149658,0.318115],"art":[0.503906,0.13208],"tv":[0.758789,0.235352]},"lights2":{"linen":[0.371338,0.604004],"light":[0.580811,0.420166],"smart":[0.618408,0.70166],"wallpanel":[0.360596,0.310303],"deco":[0.3125,0.786133],"energy":[0.646484,0.301514],"pipes":[0.513428,0.817871],"stone":[0.762695,0.581543],"projection":[0.463867,0.376465],"robot":[0.515625,0.754395],"kitchen":[0.060303,0.563965],"elevator":[0.924072,0.508057],"pms":[0.363525,0.656494],"wash":[0.798584,0.558838],"laundry":[0.281738,0.42749],"health":[0.139893,0.633057],"mep":[0.330322,0.210938],"glass":[0.1604,0.362793],"art":[0.464355,0.287842],"tv":[0.640381,0.381104]},"layers2":{"linen":[0.359619,0.522217],"light":[0.544678,0.298584],"smart":[0.616699,0.686279],"wallpanel":[0.480469,0.247803],"deco":[0.412842,0.678467],"energy":[0.644287,0.282471],"pipes":[0.449463,0.818848],"stone":[0.721191,0.546387],"projection":[0.481201,0.407471],"robot":[0.583984,0.705078],"kitchen":[0.189941,0.49292],"elevator":[0.816406,0.512207],"pms":[0.392334,0.575195],"wash":[0.752686,0.515381],"laundry":[0.331299,0.31958],"health":[0.251465,0.556641],"mep":[0.407471,0.172119],"glass":[0.320068,0.263916],"art":[0.501221,0.215088],"tv":[0.643555,0.391602]},"top2":{"linen":[0.431885,0.536377],"light":[0.556641,0.384033],"smart":[0.615967,0.793457],"wallpanel":[0.397705,0.199463],"deco":[0.407715,0.71582],"energy":[0.605713,0.419434],"pipes":[0.531494,0.660645],"stone":[0.68042,0.480225],"projection":[0.498047,0.541992],"robot":[0.548096,0.793457],"kitchen":[0.230957,0.532959],"elevator":[0.788818,0.499756],"pms":[0.44043,0.681885],"wash":[0.706299,0.5],"laundry":[0.350098,0.261963],"health":[0.288818,0.612549],"mep":[0.391357,0.305908],"glass":[0.277832,0.309326],"art":[0.470459,0.247559],"tv":[0.591553,0.338623]}};
+const studyFile=k=>new URL('./assets/sourcing/study-'+k+'.webp?v=58',import.meta.url).href;
 const css=`
 .ss44-layer{position:absolute;inset:0;isolation:isolate;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-tap-highlight-color:transparent}
 .ss44-layer.is-drag{cursor:grabbing}
@@ -171,12 +171,16 @@ export function createScene(host,ctx){
   function loadPlate(name){
     wanted=name;
     const source=studyFile(name);
-    if(previews[name])image.src=previews[name];
-    if(sources.get(name)?.naturalWidth){image.src=source;return;}
+    if(previews[name]&&!sources.get(name)?.naturalWidth)image.src=previews[name];
+    if(sources.get(name)?.naturalWidth){if(image.src!==source)image.src=source;return;}
     if(sources.has(name))return;
     const photo=new Image();
     sources.set(name,photo);photo.decoding='async';photo.fetchPriority=previews[name]?'low':'auto';
-    photo.onload=()=>{if(wanted===name&&image.isConnected)image.src=source;};
+    photo.onload=async()=>{
+      try{await photo.decode?.()}catch{}
+      if(wanted!==name||!image.isConnected||disposed)return;
+      image.src=source;last='';if(!host.hidden)draw();
+    };
     photo.onerror=()=>{sources.delete(name);};
     photo.src=source;
   }
@@ -190,14 +194,13 @@ export function createScene(host,ctx){
   let disposed=false,w=1,h=1,yaw=0,pitch=0,t=0,selected='linen',gpu=null,last='',drag=null;
   let photoRect=[0,0,0,0],prevKey='',suspended=true,scale=0;
   const index=new Map((ctx.items||[]).map(i=>[i.id,i]));
+  // Landmarks change with the subject on screen, not with every few frames.
   const tours=[
-    [0,'wallpanel','light','stone'],[102,'glass','energy','smart'],
-    [204,'mep','pipes','glass'],[315,'art','tv','laundry'],[425,'deco','projection','energy'],
-    [534,'kitchen','elevator','light'],[626,'laundry','wash','robot'],[716,'health','stone','tv'],
-    [804,'pms','robot','art'],[942,'linen','smart','light']
+    [0,'wallpanel','light','stone'],[123,'linen','laundry','wash'],
+    [375,'light','smart','tv'],[614,'mep','pipes','energy'],[945,'linen','smart','stone']
   ];
   const lower=new Set(['linen','kitchen','deco','pms','health','pipes','robot','smart','stone','wash']);
-  const leftSide=new Set(tours.map(row=>row[1]));
+  const leftSide=new Set(['linen','wallpanel','glass','laundry','mep','pipes','art','deco','kitchen']);
   const spotFor=id=>(leftSide.has(id)?0:1)+(lower.has(id)?2:0);
   let heldTag=null;
   let zoom=1,evening=0,beds=1,viewMode='overview',viewJob=0,labelsOn=true;
@@ -212,7 +215,7 @@ export function createScene(host,ctx){
       mode==='top'?[0,48,1,evening]:mode==='evening'?[yaw,pitch,zoom,evening>.5?0:1]:[0,0,1,mode==='reset'?0:evening];
     if(mode!=='evening'&&mode!=='focus')viewMode=mode;
     if(!gpu&&mode==='top')end[0]=0;
-    const duration=instant||ctx.reduced||slowRenderer?0:210,started=performance.now();
+    const duration=instant||ctx.reduced?0:slowRenderer?185:390,started=performance.now();
     function tween(now){
       if(disposed)return;
       const f=duration?clamp((now-started)/duration,0,1):1,k=f*f*(3-2*f);
@@ -272,13 +275,16 @@ export function createScene(host,ctx){
     const frame=Math.round(t*LAST);
     let step=0;
     while(step<tours.length-1&&tours[step+1][0]<=frame)step++;
-    const key=[selected,compact,step,w,h,zoom>1.2].join('/');
+    const lead=ctx.tour?.()&&zoom<=1.2&&!drag?(
+       step===1?'linen':step===2?'light':step===3?'mep':selected
+    ):selected;
+    const key=[selected,lead,compact,step,w,h,zoom>1.2].join('/');
     if(key===prevKey)return;
     prevKey=key;
     layer.toggleAttribute('data-small',compact);
     const left=Math.min(w*.25,clamp(w*.125,compact?62:82,117)),top=Math.min(h*.25,clamp(h*.116,25,84));
     const layout=[];
-    for(const id of [selected,...tours[step].slice(1),...tours[(step+1)%tours.length].slice(1)]){
+    for(const id of [lead,selected,...tours[step].slice(1),...tours[(step+1)%tours.length].slice(1)]){
       if(layout.includes(id))continue;
       if(layout.filter(Boolean).length===(zoom>1.2?1:compact?3:4))break;
       const pos=spotFor(id);
@@ -295,6 +301,8 @@ export function createScene(host,ctx){
       place(pin.label,pin.x,pin.y);
       localize(pin);
       pin.label.setAttribute('aria-current',String(id===selected));
+      pin.label.toggleAttribute('data-explained',id===lead&&lead!==selected);
+      pin.dot.toggleAttribute('data-explained',id===lead&&lead!==selected);
       pin.wire.dataset.selected=pin.dot.dataset.selected=String(id===selected);
     });
   }
@@ -305,14 +313,91 @@ export function createScene(host,ctx){
   frames.hidden=true;
   frames.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
   let film=null,desired=0,slowRenderer=!!ctx.lightweight,motionEntry=null;
-  let checking=false,slowCount=0,filmStep=-1,frameCanvas,watch=0;
+  let cinema=null,clipBed=0,clipRequested=false,clipPose=-1,lastPresented=-1,clipError=false;
+  let detailTimer=0,quick=false,precise=false;
+  const quiet=()=>navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||'');
+  const plateAt=t=>{
+    if(pitch>33)return 'top';
+    const n=Math.round(t*420);
+    if(n<2||n>=419)return 'overview';
+    if(Math.abs(n-96)<=1)return 'bed';
+    if(Math.abs(n-186)<=1)return 'lights';
+    if(Math.abs(n-318)<=1)return 'layers';
+    return '';
+  };
+  function nextFor(v){const f=Math.round(v*420);return f<45?'overview':f<143?'bed':f<245?'lights':f<372?'layers':'overview'}
+  function prime(name,slot=beds){
+    const key=name+slot;
+    if(!name||sources.has(key)||quiet())return;
+    const p=new Image();p.decoding='async';p.fetchPriority='low';sources.set(key,p);
+    p.onload=()=>{if(wanted===key&&!disposed){image.src=p.src;last='';if(!host.hidden)draw()}};
+    p.onerror=()=>sources.delete(key);
+    p.src=studyFile(key);
+  }
+  function prepare(frame){
+    const v=clamp(frame/LAST,0,1);
+    if(!gpu||slowRenderer){prime(nextFor(v));warmMotion();}
+  }
+  function requestDetail(){
+    clearTimeout(detailTimer);
+    detailTimer=setTimeout(()=>{
+      if(disposed||host.hidden)return;
+      precise=true;
+      if(gpu&&quick){quick=false;gpu.resize(w,h,false);}
+      last='';draw();
+    },175);
+  }
   function warmMotion(){
+    if(disposed||quiet())return;
+    const wantedBed=beds;
+    if(clipBed===wantedBed&&(clipRequested||cinema||clipError))return;
+    cinema?.destroy();cinema=null;clipPose=-1;lastPresented=-1;clipBed=wantedBed;
+    clipRequested=true;clipError=false;
+    const backup=()=>{
+      if(disposed||clipBed!==wantedBed||clipError)return;
+      clipError=true;warmSheet();last='';if(!host.hidden)draw();
+    };
+    import('./studio-cinema.js?v=58').then(module=>{
+      if(disposed||clipBed!==wantedBed)return;
+      clipRequested=false;
+      cinema=module.film(wantedBed,()=>{if(!disposed&&!host.hidden&&clipBed===wantedBed){last='';draw();}},backup);
+      if(clipError){cinema.destroy();cinema=null;return;}
+      cinema.update(t);
+    }).catch(backup);
+  }
+  function bitmap(frame){
+    if(!frame?.video||!(frame.video.videoWidth||frame.video.naturalWidth))return false;
+    const {video,frame:n,tile}=frame,width=tile?tile[2]:video.videoWidth,height=tile?tile[3]:video.videoHeight;
+    const pw=Math.min(w*1.04,h*width/height),ph=pw*height/width;
+    if(frames.width!==width||frames.height!==height||!frameCanvas){
+      frames.width=width;frames.height=height;
+      frameCanvas=frames.getContext('2d',{alpha:true,desynchronized:true});
+      lastPresented=-1;
+    }
+    if(!frameCanvas)return false;
+    if(lastPresented!==n){
+      try{
+        if(tile){frameCanvas.clearRect(0,0,width,height);frameCanvas.drawImage(video,...tile,0,0,width,height);}
+        else frameCanvas.drawImage(video,0,0,width,height);
+      }catch{return false}
+      lastPresented=n;layer.dataset.motionFrame=String(n);
+    }
+    motionEntry=null;clipPose=n;filmStep=-1;
+    frames.hidden=false;image.hidden=true;
+    flatBounds=[(w-pw)/2,(h-ph)/2,pw,ph];
+    Object.assign(poster.style,{left:flatBounds[0]+'px',top:flatBounds[1]+'px',width:pw+'px',height:ph+'px'});
+    path.style.display='none';engineer.root.style.display='none';
+    layer.dataset.quality=tile?'sequence-hd':'motion-hd';layer.dataset.study='cinema'+beds;
+    return true;
+  }
+  let checking=false,slowCount=0,filmStep=-1,frameCanvas,watch=0;
+  function warmSheet(){
     if(desired===beds||disposed||navigator.connection?.saveData)return;
     const slot=desired=beds,source=new Image();
     source.decoding='async';
     const ready=new Promise((ok,no)=>{source.onload=async()=>{try{await source.decode?.()}catch{}ok()};source.onerror=no;});
     source.src=studyFile('motion'+slot);
-    Promise.all([import('./room-keyframes.js?v=54'),ready]).then(([info])=>{
+    Promise.all([import('./room-keyframes.js?v=58'),ready]).then(([info])=>{
       if(disposed||slot!==desired||slot!==beds)return;
       const {cols,rows,width,height,ids,points}=info.default;
       if(!source.naturalWidth||!points[slot-1]||source.naturalWidth!==width*cols)return;
@@ -332,16 +417,25 @@ export function createScene(host,ctx){
       checking=false;if(disposed||document.hidden||host.hidden)return;
       const cost=performance.now()-start;
       slowCount=cost>90?slowCount+1:Math.max(0,slowCount-1);
-      if(slowCount>=2||cost>235){
+      if(slowCount>=3||cost>340){
         slowRenderer=true;layer.dataset.adaptive='true';document.documentElement.classList.add('st-efficient');warmMotion();last='';draw();
       }
     });});
   }
   function staticView(){
-    const useKeyframes=film?.slot===beds&&pitch<33&&t>.002&&t<.998&&zoom<=1.001;
+    const keyPose=plateAt(t);
+    const movieReady=cinema&&clipBed===beds&&zoom<=1.001&&pitch<33&&!clipError;
+    const clip=movieReady?cinema.update(t):null;
+    const fixed=keyPose&&sources.get(keyPose+beds)?.naturalWidth;
+    if(!fixed&&clip&&bitmap(clip))return;
+    if(!fixed&&movieReady&&!frames.hidden&&clipPose!==-1&&Math.abs(t*420-clipPose)<15)return;
+    clipPose=-1;lastPresented=-1;
+    const useKeyframes=!keyPose&&film?.slot===beds&&pitch<33&&t>.002&&t<.998&&zoom<=1.001;
     if(useKeyframes){
       const n=Math.round(t*(film.points.length-1)),{width,height,cols,source}=film;
       const pw=Math.min(w*1.04,h*width/height),ph=pw*height/width;
+      layer.dataset.quality='compat';
+      if(frames.width!==width||frames.height!==height){frames.width=width;frames.height=height;filmStep=-1;}
       if(filmStep!==n){
         frameCanvas.clearRect(0,0,width,height);
         frameCanvas.drawImage(source,(n%cols)*width,Math.floor(n/cols)*height,width,height,0,0,width,height);
@@ -354,7 +448,8 @@ export function createScene(host,ctx){
       return;
     }
     motionEntry=null;frames.hidden=true;image.hidden=false;filmStep=-1;
-    const key=(t>.30&&t<.81?'layers':pitch>=33?'top':'overview')+beds;
+    const key=(keyPose||nextFor(t))+beds;
+    layer.dataset.quality=sources.get(key)?.naturalWidth?'still-hd':'preview';
     if(fallbackKey!==key||layer.dataset.study!==key){
       fallbackKey=key;loadPlate(key);layer.dataset.study=key;
     }
@@ -369,6 +464,10 @@ export function createScene(host,ctx){
   }
   function point(id){
     if(gpu&&!canvas.hidden)return gpu.point(id);
+    if(clipPose>=0&&cinema){
+      const a=cinema.point(clipPose,id);
+      if(a)return [flatBounds[0]+a[0]*flatBounds[2],flatBounds[1]+a[1]*flatBounds[3]];
+    }
     if(motionEntry){
       const a=motionEntry[film.ids.indexOf(id)];
       if(a)return [flatBounds[0]+a[0]*flatBounds[2]/1000,flatBounds[1]+a[1]*flatBounds[3]/1000];
@@ -386,14 +485,19 @@ export function createScene(host,ctx){
   }
   function draw(){
     if(disposed||suspended||w<2||h<2)return;
-    const useGPU=gpu&&(!slowRenderer||viewMode==='manual'||!ctx.tour?.());
-    if((slowRenderer||!gpu&&layer.dataset.mode==='tour')&&Math.abs(desired)!==beds)warmMotion();
-    const key=[t,selected,yaw,pitch,w,h,!!useGPU,beds,zoom,evening].join('/');
+    const useGPU=gpu&&(!slowRenderer||viewMode==='manual'||!ctx.tour?.()||
+      precise&&!plateAt(t)&&(!cinema||clipError||frames.hidden));
+    if(gpu&&useGPU&&quick===precise){
+      quick=!precise;gpu.resize(w,h,quick);
+    }
+    if((slowRenderer||!gpu&&layer.dataset.mode==='tour')&&clipBed!==beds)warmMotion();
+    const key=[t,selected,yaw,pitch,w,h,!!useGPU,beds,zoom,evening,precise].join('/');
     if(key===last)return;
     last=key;
     if(useGPU){
       try{
-        checkPresentation();gpu.render(t,selected,yaw,pitch,{beds,zoom,evening});
+        layer.dataset.quality=quick?'live':'live-hd';
+        if(!precise&&ctx.tour?.())checkPresentation();gpu.render(t,selected,yaw,pitch,{beds,zoom,evening});
         // Do not expose an uninitialized or zero-size drawing buffer.
         if(gpu&&(canvas.hidden||layer.dataset.mode!=='3d')){
           poster.hidden=true;canvas.hidden=false;path.style.display='none';
@@ -416,7 +520,10 @@ export function createScene(host,ctx){
     for(let order=0;order<2;order++)for(const pin of pins){
       if(pin.label.hidden||(pin.id===selected)!==(order===0))continue;
       const xy=point(pin.id);
-      if(!xy||!Number.isFinite(xy[0]+xy[1]))continue;
+      const clipped=!xy||!Number.isFinite(xy[0]+xy[1])||xy[0]<-5||xy[0]>w+5||xy[1]<-5||xy[1]>h+5;
+      const vis=clipped?'hidden':'';
+      if(pin.label.style.visibility!==vis)for(const el of [pin.label,pin.dot,pin.halo,pin.wire])el.style.visibility=vis;
+      if(clipped)continue;
       const x=clamp(xy[0],Math.min(w/2,21),Math.max(w/2,w-21));
       const y=clamp(xy[1],Math.min(h/2,21),Math.max(h/2,h-21));
       let nearest=Infinity;
@@ -440,7 +547,7 @@ export function createScene(host,ctx){
     const dpr=typeof window==='undefined'?1:window.devicePixelRatio||1;
     if(!suspended&&width===w&&height===h&&scale===dpr&&(!gpu||layer.dataset.mode==='3d'))return;
     suspended=false;w=width;h=height;scale=dpr;
-    if(gpu)gpu.resize(w,h);
+    if(gpu)gpu.resize(w,h,quick);requestDetail();
     const pw=Math.min(1.075*w,1.08*h*1376/768),ph=pw*768/1376;
     photoRect=[(w-pw)/2,(h-ph)/2,pw,ph];
     Object.assign(poster.style,{inset:'auto',left:photoRect[0]+'px',top:photoRect[1]+'px',width:pw+'px',height:ph+'px'});
@@ -455,10 +562,15 @@ export function createScene(host,ctx){
     if(slowRenderer&&ctx.tour?.()&&viewMode==='manual'&&nextFrame!==t){
       viewMode='overview';yaw=0;pitch=0;zoom=1;evening=0;
     }
+    if(t!==nextFrame){precise=false;requestDetail();}
     t=nextFrame;
     const next=Object.hasOwn(names,selection)?selection:'linen';
     const newBeds=values?.beds===2?2:1;
-    if(beds!==newBeds){beds=newBeds;layer.dataset.beds=String(beds);}
+    if(beds!==newBeds){
+      beds=newBeds;layer.dataset.beds=String(beds);filmStep=-1;clipPose=-1;
+      motionEntry=null;lastPresented=-1;
+      if(clipBed!==beds){cinema?.destroy();cinema=null;clipBed=0;clipError=false;}
+    }
     selected=next;draw();
   }
   function setLanguage(nextEnglishBoolean,nextItemsArray){
@@ -476,7 +588,7 @@ export function createScene(host,ctx){
     const step=tours.filter(([frame])=>frame<=Math.round(t*LAST)).length-1;
     ctx.seek?.(tours[(step+delta+tours.length)%tours.length][0]);
   }
-  function rotate(x,y){stopView();yaw=clamp(x,-89,52);pitch=clamp(y,-9,48);viewMode='manual';draw();ctx.view?.({top:pitch>33,focus:zoom>1.1,night:evening>.5});}
+  function rotate(x,y){precise=false;requestDetail();stopView();yaw=clamp(x,-89,52);pitch=clamp(y,-9,48);viewMode='manual';draw();ctx.view?.({top:pitch>33,focus:zoom>1.1,night:evening>.5});}
   layer.addEventListener('pointerdown',e=>{
     if(e.target.closest('button,a')||!e.isPrimary||e.button!==0)return;
     drag={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId,active:false};
@@ -528,7 +640,7 @@ export function createScene(host,ctx){
   layer.addEventListener('dblclick',e=>{if(!e.target.closest('button,a')){ctx.interrupt?.();setView('reset');}});
   function destroy(){
     if(disposed)return;
-    disposed=true;cancelAnimationFrame(readyTimer);cancelAnimationFrame(watch);film=null;motionEntry=null;stopView();stop();
+    disposed=true;clearTimeout(detailTimer);cinema?.destroy();cancelAnimationFrame(readyTimer);cancelAnimationFrame(watch);film=null;motionEntry=null;stopView();stop();
     if(gpu)gpu.destroy();
     else if(gl&&!gl.isContextLost())gl.getExtension('WEBGL_lose_context')?.loseContext();
     gpu=null;sources.clear();layer.remove();
@@ -539,12 +651,19 @@ export function createScene(host,ctx){
     attempt++;
     try{if(!ctx.lightweight)gl=canvas.getContext('webgl2',{alpha:true,depth:true,stencil:false,antialias:true,powerPreference:'low-power',preserveDrawingBuffer:false});}catch{}
     if(!gl){fallback();return;}
-    import('./studio-suite.gpu.js?v=54').then(module=>{
+    import('./studio-suite.gpu.js?v=58').then(module=>{
       if(disposed)return;
       if(gl.isContextLost()){fallback();return;}
       const build=()=>{
         if(disposed)return;
-        try{gpu=module.mount(canvas,gl,fallback);last='';resize();}catch{fallback();}
+        try{
+          const began=performance.now();
+          gpu=module.mount(canvas,gl,fallback);last='';resize();
+          // A long first compilation is only a hint: prepare the correct
+          // scene ahead of the first swipe, but keep the real camera active.
+          if(performance.now()-began>100){warmMotion();prime('bed');}
+          if(!document.hidden&&!host.hidden)checkPresentation();
+        }catch{fallback();}
       };
       if('requestIdleCallback'in window)window.requestIdleCallback(build,{timeout:480});else setTimeout(build,16);
     }).catch(fallback);
@@ -559,5 +678,5 @@ export function createScene(host,ctx){
     });});
   }
   resize();scheduleRenderer();
-  return {render,resize,setLanguage,setView,destroy};
+  return {render,resize,setLanguage,setView,prepare,destroy};
 }

@@ -18,15 +18,18 @@ export const modules=[
 export const cities=[['南昌市','Nanchang'],['九江市','Jiujiang'],['景德镇市','Jingdezhen'],['上饶市','Shangrao'],['鹰潭市','Yingtan'],['抚州市','Fuzhou'],['宜春市','Yichun'],['新余市','Xinyu'],['萍乡市','Pingxiang'],['吉安市','Ji’an'],['赣州市','Ganzhou']];
 export const details={
  light:[25,'色温','Colour temperature',n=>(2700+n*38)+' K'],
- linen:[40,'纹理放大','Magnification',n=>Number((1+n/20).toFixed(2))+'×'],
+ linen:[15,'纹理放大','Magnification',n=>Number((1+n/20).toFixed(2))+'×'],
  smart:[65,'客房亮度','Brightness',n=>n+'%'],
  robot:[50,'配送演示速度','Route speed',n=>Number((.5+n/100).toFixed(2))+'×'],
  kitchen:[65,'排烟强度','Extraction',n=>n+'%'],
  projection:[50,'画面尺寸','Screen size',n=>Number((80+n*.4).toFixed(1))+'″']
 };
+// Continuous playback is deliberately slower than a pointer drag. All 1080
+// positions remain addressable by the slider, chapter links and sharing.
+export const chapterDurations=[18400,13500,16600];
 export const phases={
- suite:[[0,'全景','Room'],[204,'分层','Layers'],[534,'部件','Details'],[804,'合拢','Rebuild']],
- region:[[0,'起点','Start'],[360,'线路','Routes'],[720,'抵达','Arrival']],
+ suite:[[0,'全景','Room',0],[123,'床品','Beds',247],[375,'夜灯','Night',478],[614,'拆解','Layers',817],[945,'复位','Return',1079]],
+ region:[[0,'选城市','City',124],[312,'看配套','Supply',540],[757,'核交期','Delivery',944]],
  kitchen:[[0,'备餐','Prep',120],[315,'烹饪','Cooking',522],[698,'排烟','Venting',888]],
  projection:[[0,'开机','Power on',129],[315,'对焦','Focus',525],[698,'观影','Cinema',884]],
  light:[[0,'聚光','Spot',128],[315,'标准','Standard',513],[698,'泛光','Flood',879]],

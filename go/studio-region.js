@@ -107,15 +107,20 @@ function link(g,a,b,k,phase,zoom) {
   const shade=g.createLinearGradient(a.x,a.y,b.x,b.y);
   shade.addColorStop(0,'#ae792b9e');shade.addColorStop(.52,'#ca9742fb');shade.addColorStop(1,'#85622f9e');
   g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(mx,my,b.x,b.y);
-  g.lineWidth=1.02*zoom;g.strokeStyle=shade;g.stroke();
+  const delay=((k*7)%11)*.012;
+  const enter=pin((phase-.08-delay)/.34,0,1);
+  const settle=pin((phase-.74-delay)/.13,0,1);
+  g.globalAlpha=.16+enter*.72+settle*.12;
+  g.lineWidth=(.85+.37*enter)*zoom;g.strokeStyle=shade;g.stroke();
+  g.globalAlpha=1;
   // A Bezier sub-curve terminates exactly at the moving point. No dashed-line jumps.
-  const t=(phase*3+k*.381966)%1,u=1-t;
+  const t=pin((phase-.09-delay)*1.57,0,1),u=1-t;
   const x=u*u*a.x+2*u*t*mx+t*t*b.x, y=u*u*a.y+2*u*t*my+t*t*b.y;
   const t0=max(0,t-.185),v=1-t0;
   const x0=v*v*a.x+2*v*t0*mx+t0*t0*b.x,y0=v*v*a.y+2*v*t0*my+t0*t0*b.y;
   const trail=g.createLinearGradient(x0,y0,x,y);
   trail.addColorStop(0,'#d8b06a00');trail.addColorStop(.77,'#ce912b');trail.addColorStop(1,'#fff6db');
-  g.globalAlpha=min(1,t*14,u*14);
+  g.globalAlpha=min(1,t*12,u*10);
   g.beginPath();g.moveTo(x0,y0);
   g.quadraticCurveTo(x0+(t-t0)*(v*(mx-a.x)+t0*(b.x-mx)),y0+(t-t0)*(v*(my-a.y)+t0*(b.y-my)),x,y);
   g.lineWidth=2.2*zoom;g.strokeStyle=trail;g.stroke();
@@ -270,10 +275,10 @@ export function createScene(host, ctx) {
   function resize(){
     if(dead)return;
     const nw=Math.round(host.clientWidth),nh=Math.round(host.clientHeight);
-    if(nw===w&&nh===h&&dpr===pin(window.devicePixelRatio||1,.5,min(1.55,1500/max(w,h))))return;
+    if(nw===w&&nh===h&&dpr===pin(window.devicePixelRatio||1,.5,min(3,2350/max(w,h),Math.sqrt((ctx.lightweight?1350000:3200000)/Math.max(1,w*h)))))return;
     w=nw;h=nh;
     if(w<2||h<2)return;
-    dpr=pin(window.devicePixelRatio||1,.5,min(1.55,1500/max(w,h)));
+    dpr=pin(window.devicePixelRatio||1,.5,min(3,2350/max(w,h),Math.sqrt((ctx.lightweight?1350000:3200000)/Math.max(1,w*h))));
     const fw=min(w,h*1.95),fh=min(h,w*.88);
     s=pin(min(fw/540,fh/375),.79,1.24);
     measureLabels(fw,fh);
@@ -323,7 +328,19 @@ export function createScene(host, ctx) {
     centre.path?.setAttribute('d','');
     for(const p of points)if(p!==centre)link(g,p,centre,p.i,phase,s);
     for(const p of points)if(p!==centre)station(g,p,false,phase,s*(p.id===hover?1.28:1));
-    station(g,centre,true,phase,s);
+    // A ring at the chosen destination marks the end of this illustrative
+    // sequence. This is not a live delivery or a shipping confirmation.
+    const arrive=pin((phase-.713)/.229,0,1);
+    if(arrive>0){
+      for(let i=0;i<3;i++){
+        const u=pin((arrive-i*.21)*1.7,0,1);
+        if(u===0||u===1)continue;
+        g.globalAlpha=Math.sin(Math.PI*u)*.8;
+        circle(g,centre.x,centre.y,s*(14+44*u),'#b58032',1.55);
+      }
+      g.globalAlpha=1;
+    }
+    station(g,centre,true,phase,s*(1+.14*arrive));
   }
   function render(frame,selection) {
     if(dead)return;

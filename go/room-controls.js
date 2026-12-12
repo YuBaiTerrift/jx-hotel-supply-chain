@@ -34,7 +34,7 @@ export function setupRoom(api){
     for(const b of all('#roomViews [data-view]')){
       const type=b.dataset.view;
       if(type==='reset')continue;
-      b.setAttribute('aria-pressed',String(type==='top'?camera.top:type==='evening'?camera.night:type==='focus'?camera.focus:type==='labels'?labels:api.frame()>=320&&api.frame()<=875));
+      b.setAttribute('aria-pressed',String(type==='top'?camera.top:type==='evening'?camera.night:type==='focus'?camera.focus:type==='labels'?labels:api.frame()>=614&&api.frame()<945));
     }
   }
   function issue(text){
@@ -155,7 +155,7 @@ export function setupRoom(api){
     api.pause();
     let key=b.dataset.view;
     if(key==='layers'){
-      api.seek(b.getAttribute('aria-pressed')==='true'?0:638);
+      api.seek(b.getAttribute('aria-pressed')==='true'?0:817);
       if(camera.top||camera.focus)api.view('overview');
     }else if(key==='labels'){labels=!labels;api.view('labels');}
     else if(key==='reset'){api.seek(0);if(!labels){labels=true;api.view('labels');}api.view('reset');}

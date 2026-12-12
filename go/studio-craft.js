@@ -7,7 +7,7 @@ const assets={
  smart:['/jx-hotel-supply-chain/go/assets/jx/linen/hotel-room-primary.webp',.54,.49,'/jx-hotel-supply-chain/go/assets/jx/linen/hotel-room-secondary.webp'],
  robot:['/jx-hotel-supply-chain/go/assets/scenes-v32/craft-smart.png',.56,.55,'/jx-hotel-supply-chain/go/assets/sourcing/supplier-robot.webp']
 };
-const defaults={kitchen:65,projection:50,light:25,linen:40,smart:65,robot:50};
+const defaults={kitchen:65,projection:50,light:25,linen:15,smart:65,robot:50};
 const LAST_FRAME=1079;
 const marks={kitchen:[120,522,888],projection:[129,525,884],light:[128,513,879],linen:[98,459,849],smart:[102,500,872]};
 const PI=Math.PI,tau=2*PI;
@@ -71,11 +71,12 @@ export function createScene(host,ctx){
        else {img.dataset.failed='1';if(photo===img)photoStatus();}
      };
      const first=window.JXRoomPreviews?.[id];
+     const full=new URL('./assets/sourcing/detail-'+id+'.webp?v=58',import.meta.url).href;
      if(first){
        img.src=first;
        const larger=new Image();larger.decoding='async';larger.fetchPriority='low';
-       larger.onload=()=>{if(!dead)img.src=assets[id][0];};larger.src=assets[id][0];
-     }else img.src=assets[id][0];
+       larger.onload=async()=>{try{await larger.decode?.()}catch{}if(!dead)img.src=full;};larger.src=full;
+     }else img.src=full;
    }
    if(img!==photo){photo?.remove();root.insertBefore(img,canvas);photo=img;}
    photoStatus();
@@ -191,7 +192,7 @@ export function createScene(host,ctx){
    if(photo.naturalWidth){
      const d=r/zoom,xx=clamp(x,box.x+d,box.x+box.w-d),yy=clamp(y,box.y+d,box.y+box.h-d);
      const k=photo.naturalWidth/box.w;
-     g.imageSmoothingEnabled=true;
+     g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
      g.drawImage(photo,(xx-d-box.x)*k,(yy-d-box.y)*k,2*d*k,2*d*k,mx-r,my-r,r*2,r*2);
    }
    const glass=g.createRadialGradient(mx,my,.48*r,mx,my,r);
@@ -392,7 +393,7 @@ export function createScene(host,ctx){
  }
  function resize(){
    if(dead)return;
-   const ww=root.clientWidth,hh=root.clientHeight,dd=clamp(window.devicePixelRatio||1,1,ctx.lightweight?1:1.55);
+   const ww=root.clientWidth,hh=root.clientHeight,dd=Math.min(3,Math.max(1.15,devicePixelRatio||1),Math.sqrt((ctx.lightweight?1450000:4020000)/Math.max(1,ww*hh)));
    if(ww===w&&hh===h&&dd===dpr)return;
    w=ww;h=hh;dpr=dd;manual=grab=null;
    canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));

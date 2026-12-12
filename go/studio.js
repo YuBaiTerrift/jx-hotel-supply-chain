@@ -1,12 +1,13 @@
-import {setupRoom} from './room-controls.js?v=54';
-import {connectScroll} from './studio-scrub.js?v=54';
+import {sceneNote} from './studio-story.js?v=58';
+import {setupRoom} from './room-controls.js?v=58';
+import {connectScroll} from './studio-scrub.js?v=58';
 import {directory,projectLink} from './studio-links.js?v=52';
 
-import {modules,cities,details,phases,phaseAt,parseView,shareURL,stepFrame,limitFrame,LAST,speedFor} from './studio-core.js?v=51';
+import {modules,cities,details,phases,chapterDurations,phaseAt,parseView,shareURL,stepFrame,limitFrame,LAST,speedFor} from './studio-core.js?v=58';
 const loadScene=[
- ()=>import('./studio-suite.js?v=54'),
- ()=>import('./studio-region.js?v=54'),
- ()=>import('./studio-craft.js?v=56')
+ ()=>import('./studio-suite.js?v=58'),
+ ()=>import('./studio-region.js?v=58'),
+ ()=>import('./studio-craft.js?v=58')
 ];
 function startStudio(){
  const get=id=>document.getElementById(id),root=get('main'),host=get('stHost'),layout=root.querySelector('.st-layout');
@@ -42,7 +43,14 @@ function startStudio(){
  const cached=new Map();
  const stepLines=[...get('stMeter').children];
  const chapterNo=get('stPartIndex'),modeButton=get('stTour');
- let lastStep=-1,swapId=0,saveTimer=0;
+ let lastStep=-1,swapId=0,saveTimer=0,gliding=false,storyAction='',chapterTimer=0;
+ const clock=get('stClock'),story=get('stStory');
+ const formatTime=secs=>Math.floor(secs/60)+':'+String(Math.floor(secs%60)).padStart(2,'0');
+ function updateClock(f){
+   const total=chapterDurations[chapter]/1000;
+   const value=formatTime(f/LAST*total)+' / '+formatTime(total);
+   if(clock.textContent!==value)clock.textContent=value;
+ }
  const motionBudget=!!(navigator.connection?.saveData||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2||navigator.deviceMemory&&navigator.deviceMemory<=2);
  root.classList.toggle('st-practical',!isTour);
  root.classList.toggle('st-tour',isTour);
@@ -72,6 +80,10 @@ function startStudio(){
  function sync(){scrub?.sync(...pos());}
  function pos(){return [chapter,positions[chapter]];}
  function pauseMotion(){scrub?.stop();stop();}
+ function goToBeat(f){
+   if(isTour&&scrub&&!prefersStill()){scrub.animate(chapter,limitFrame(f));}
+   else seek(f);
+ }
  const links=directory(suppliers,{
    active,select,pick,pause:pauseMotion,en:()=>en,chapter:()=>chapter,city:where,still:prefersStill,
    location:id=>{chosenCity=id;if(id)picks[1]=id;updateInfo();links.focus();draw();}
@@ -179,6 +191,16 @@ function startStudio(){
    const i=phaseAt(phaseKey(),frame);
    if(i===phase&&!force)return;
    phase=i;
+   const note=sceneNote(chapter,i,active(),en);
+   storyAction=note.key;
+   get('stBeatNo').textContent=String(i+1).padStart(2,'0');
+   get('stBeat').textContent=note.title;
+   get('stInsight').textContent=note.note;
+   get('stDoLabel').textContent=note.action;
+   setLabels(get('stDo'),note.action+' · '+note.title);
+   root.dataset.beat=String(i);
+   if(!force&&!prefersStill()&&story.animate)story.animate([{opacity:.62,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
+   if(!force)document.dispatchEvent(new CustomEvent('jx:roomstep',{detail:{chapter,step:i}}));
    phaseButtons.forEach((b,index)=>{
      if(i===index)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
    });
@@ -188,7 +210,7 @@ function startStudio(){
    phaseButtons=phases[phaseKey()].map(([start,zh,b,land])=>{
      const button=document.createElement('button');
      button.type='button';button.textContent=say(zh,b);
-     button.addEventListener('click',()=>seek(land??start));
+     button.addEventListener('click',()=>goToBeat(land??start));
      return button;
    });
    get('stPhases').replaceChildren(...phaseButtons);
@@ -227,17 +249,20 @@ function startStudio(){
    range.setAttribute('aria-valuetext',Math.round(frame/LAST*100)+'%');
    range.value=String(frame+1);range.style.setProperty('--progress',frame/LAST*100+'%');
    meter.dataset.frame=String(frame+1).padStart(4,'0');
-   updatePhase(frame);
+   updatePhase(frame);updateClock(frame);
  }
  function updatePlay(){
-   play.toggleAttribute('data-playing',playing);
-   setLabels(play,playing?say('暂停','Pause'):say('播放','Play'));
+   const running=playing||gliding;
+   play.toggleAttribute('data-playing',running);
+   root.toggleAttribute('data-st-running',running);
+   setLabels(play,running?say('暂停','Pause'):isTour?say('连续播放','Play tour'):say('播放本段','Play chapter'));
  }
  function stop(){
+   clearTimeout(chapterTimer);chapterTimer=0;
    if(!playing&&!tickId)return;
    playing=false;cancelAnimationFrame(tickId);tickId=0;lastTime=0;updatePlay();
  }
- function canTick(){return playing&&visible&&!document.hidden&&!pausedByModal&&!!scene;}
+ function canTick(){return playing&&!chapterTimer&&visible&&!document.hidden&&!pausedByModal&&!!scene;}
  function schedule(){
    if(!canTick()){cancelAnimationFrame(tickId);lastTime=0;tickId=0;return;}
    if(!tickId)tickId=requestAnimationFrame(tick);
@@ -245,14 +270,29 @@ function startStudio(){
  function tick(now){
    tickId=0;
    if(!canTick()){lastTime=0;return;}
-   if(lastTime)cursor=stepFrame(cursor,now-lastTime,speedFor(chapter===2?active():'',levels[active()]??50,rate));
+   if(lastTime)cursor=stepFrame(cursor,now-lastTime,speedFor(chapter===2?active():'',levels[active()]??50,rate)*12000/chapterDurations[chapter]);
    lastTime=now;
    const n=Math.floor(cursor);
    if(n!==positions[chapter]){positions[chapter]=n;draw();}
-   if(n>=LAST){stop();sync();saveView();}else schedule();
+   if(n>=LAST){
+     if(isTour&&chapter<2&&!prefersStill()){
+       lastTime=0;const held=chapter;
+       chapterTimer=setTimeout(()=>{
+         chapterTimer=0;
+         if(!playing||held!==chapter)return;
+         if(pausedByModal||document.hidden){stop();sync();return;}
+         advanceChapter();
+       },540/rate);
+     }else{stop();sync();saveView();}
+   }else schedule();
+ }
+ function advanceChapter(){
+   stop();chapter=(chapter+1)%3;positions[chapter]=0;cursor=0;
+   replaceChapter();mount(true,true);sync();saveView();
  }
  function run(replay=false){
-   scrub?.stop();
+   scrub?.stop();clearTimeout(chapterTimer);chapterTimer=0;
+   if(isTour&&!replay&&positions[chapter]>=LAST&&!prefersStill()){advanceChapter();return;}
    if(replay||positions[chapter]>=LAST){positions[chapter]=0;draw();}
    cursor=positions[chapter];lastTime=0;playing=true;updatePlay();schedule();
  }
@@ -301,7 +341,8 @@ function startStudio(){
      if(rec.lang!==en){scene.setLanguage?.(en,list);rec.lang=en;}
      controls.setMode(rec.mode);controls.updateCamera(rec.view);
      scene.resize();draw();
-     if(!continuous&&!prefersStill()&&rec.container.animate)rec.container.animate([{opacity:.77},{opacity:1}],{duration:125});
+     if(!prefersStill()&&rec.container.animate)rec.container.animate([{opacity:.68,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:210,easing:'cubic-bezier(.19,.74,.23,1)'});
+     document.dispatchEvent(new CustomEvent('jx:roomstep',{detail:{chapter,step:phase}}));
      if((auto&&!prefersStill())||playing)run();
    }catch(err){
      if(generation!==version)return;
@@ -330,7 +371,15 @@ function startStudio(){
    scrub=connectScroll(get('stJourney'),{
      frame:stream,read:pos,still:prefersStill,pause:stop,count:3,
      full:()=>document.body.classList.contains('st-expanded'),
-     blocked:()=>pausedByModal||document.body.classList.contains('st-expanded')
+     blocked:()=>pausedByModal,
+     pace:()=>rate,
+     prepare:(i,f)=>cached.get(i)?.api?.prepare?.(f),
+     moving:on=>{gliding=on;updatePlay();},
+     done:()=>{clearTimeout(saveTimer);saveView();},
+     landmarks:()=>[
+       [0,247,478,817,LAST],[124,540,944],
+       [...new Set([...phases[picks[2]].map(a=>a[3]??a[0]),LAST])].sort((a,b)=>a-b)
+     ]
    });
  }
  function changeMode(next,edit=false){
@@ -407,10 +456,23 @@ function startStudio(){
    if(wide)root.querySelector('.st-studio').scrollTop=0;
    updateExpandLabel();resize();if(!wide)requestAnimationFrame(()=>scrub?.refresh());else sync();
  }
+ function inspectBeat(){
+   pauseMotion();
+   if(storyAction==='layout'){changeMode(false,true);return;}
+   if(storyAction==='linen'){select('linen');changeMode(false,true);return;}
+   if(storyAction==='light'){picks[2]='light';switchScene(2);return;}
+   if(storyAction==='mep'){links.open('mep',get('stDo'));return;}
+   if(storyAction==='list'){procurement()?.openRFQ();return;}
+   if(storyAction==='city'){chooser();return;}
+   if(storyAction==='directory'){links.show(where());return;}
+   if(storyAction==='request'){actions.secondary();return;}
+   links.open(active(),get('stDo'));
+ }
  const actions={
+   inspect:inspectBeat,
    tour:()=>changeMode(!isTour),
    edit:()=>changeMode(false,true),
-   play:()=>{if(playing){stop();sync();}else run();},reset:()=>run(true),expand,share,copy,
+   play:()=>{if(playing||gliding){pauseMotion();sync();saveView();}else run();},reset:()=>run(true),expand,share,copy,
    browse:()=>{if(chapter!==1)chooser();else links.show(where());},forward:()=>links.forward(),
    speed:()=>{rate=rate===1?1.5:rate===1.5?2:rate===2 ? .5 : 1;act('speed').textContent=rate+'×';},
    choose:chooser,close:()=>root.querySelector('dialog[open]')?.close(),retry:()=>mount(false),
@@ -431,7 +493,7 @@ function startStudio(){
      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
    }
  });
- range.addEventListener('pointerdown',stop);
+ range.addEventListener('pointerdown',pauseMotion);
  range.addEventListener('input',()=>seek(Number(range.value)-1));
  slider.addEventListener('input',()=>{levels[active()]=Number(slider.value);updateLevel();draw();controls.selectAction();saveView();});
  document.addEventListener('keydown',e=>{
@@ -466,12 +528,12 @@ function startStudio(){
  window.addEventListener('popstate',onRoute);window.addEventListener('hashchange',onRoute);
  for(const ev of ['storage','jx:cart-change','pageshow','jx:rfq-units-change'])window.addEventListener(ev,refreshChoice);
  settings.addEventListener?.('change',()=>mount(false));
- const modalChanged=()=>{pausedByModal=!!document.querySelector('dialog[open]');schedule();refreshChoice();};
+ const modalChanged=()=>{pausedByModal=!!document.querySelector('dialog[open]');if(pausedByModal)pauseMotion();schedule();refreshChoice();};
  const observer=new MutationObserver(modalChanged);
  for(const dialog of document.querySelectorAll('dialog'))observer.observe(dialog,{attributes:true,attributeFilter:['open']});
  if('ResizeObserver'in window)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize);
  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule();},{threshold:.04}).observe(host);
- window.addEventListener('pagehide',()=>{visible=false;schedule();});
+ window.addEventListener('pagehide',()=>{pauseMotion();visible=false;schedule();});
  window.addEventListener('pageshow',()=>{visible=true;resize();schedule();});
  mount(false);
  // Load the other scenes' small controllers ahead of the first scroll.
@@ -485,7 +547,7 @@ function startStudio(){
  window.addEventListener('pagehide',e=>{
    clearTimeout(saveTimer);cancelAnimationFrame(swapId);
    if(e.persisted)return;
-   generation++;scrub?.destroy();scrub=null;observer.disconnect();
+   clearTimeout(chapterTimer);generation++;scrub?.destroy();scrub=null;observer.disconnect();
    cached.forEach(rec=>rec.api?.destroy?.());cached.clear();
  });
  if(query.get('vendors')==='1'&&chapter===1)links.show(active());

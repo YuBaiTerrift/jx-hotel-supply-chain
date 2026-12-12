@@ -2,7 +2,7 @@
    of truth; no screenshots, external assets or cloned controls are involved. */
 (function () {
   'use strict';
-  if (window.JXAtmosphereV30) return;
+  if (window.JXAtmosphereV30||window.JXFloatLight||document.querySelector('link[href*="float-light.css"]')) return;
   var root = document.documentElement;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   var forced = matchMedia('(forced-colors: active)');
