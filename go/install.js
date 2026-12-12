@@ -46,7 +46,7 @@
     ]);
     else showSteps("把系统放到桌面", "使用 Chrome 或 Edge 时可通过地址栏或浏览器菜单安装；Safari 可在文件菜单中添加到程序坞。", [["打开浏览器菜单", "···"], ["选择安装应用或添加到桌面；也可以复制链接到手机", "安装应用"]]);
     const link = document.querySelector("#install-link");
-    link.value = 'https://yubaiterrift.github.io/jx-hotel-supply-chain/go/install.html';
+    link.value = 'https://yubaiterrift.github.io/jx-hotel-supply-chain/go/';
     document.querySelector("#install-copy").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(link.value); status.textContent = "链接已复制，粘贴到浏览器地址栏打开。"; }
       catch { link.focus(); link.select(); status.textContent = "请长按链接选择复制，再粘贴到浏览器打开。"; }

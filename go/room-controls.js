@@ -30,7 +30,7 @@ export function setupRoom(api){
       bi('调节参数预览效果，点击“回到客房”继续选配。','Adjust the preview. Use “Room view” to return to the suite.'));
   }
   function updateCamera(patch){
-    Object.assign(camera,patch);
+    Object.assign(camera,patch);if(typeof patch.labels==='boolean')labels=patch.labels;
     for(const b of all('#roomViews [data-view]')){
       const type=b.dataset.view;
       if(type==='reset')continue;
@@ -82,7 +82,12 @@ export function setupRoom(api){
   function totals(){
     const row=calc();if(!row)return;
     const n=quantity.valueAsNumber,ok=valid(row);
-    change($('roomUnit'),projectUnits(row.unit,n,api.en()));
+    const units=projectUnits(row.unit,n,api.en());
+    change($('roomUnit'),units);
+    const total=ok?n+' '+units:bi('请核对','Check');
+    const summary=settings.rooms+bi(' 间',' rooms')+' · '+(settings.beds===2?bi('双床','Twin'):bi('大床','Double'))+' · '+total;
+    change($('tourSummary'),summary);
+    $('tourEstimate').setAttribute('aria-label',bi('调整数量','Edit quantities')+' · '+summary);
     $('roomRestore').hidden=!edits.has(identity(row));
     change($('roomBasis'),ok&&Number(quantity.value)!==row.qty?bi('已手动修改 · 估算 '+row.qty+' '+row.unit,'Manual · estimate '+row.qty+' '+projectUnits(row.unit,row.qty,true)):row.basis);
     for(const b of all('[data-room-step]'))b.disabled=ok&&(b.dataset.roomStep==='1'?n>=row.max:n<=1);
@@ -97,7 +102,7 @@ export function setupRoom(api){
   }
   function paint(force=false){
     const city=mode()===1,detail=mode()===2;
-    $('roomViews').hidden=city||detail;$('roomSettings').hidden=city;
+    $('tourEstimate').hidden=city;$('roomViews').hidden=city||detail;$('roomSettings').hidden=city;
     $('roomEstimate').hidden=city;$('roomCityInfo').hidden=!city;
     if(lastMode!==mode()){
       lastMode=mode();sceneType='pending';labels=true;

@@ -164,7 +164,23 @@ export function createScene(host,ctx){
   layer.tabIndex=0;
   const style=elem('style','',layer);style.textContent=css;
   const poster=elem('div','ss44-photo',layer);
-  const image=elem('img','',poster);image.alt='';image.draggable=false;image.src=studyFile('overview1');
+  const image=elem('img','',poster);image.alt='';image.draggable=false;
+  const previews=window.JXRoomPreviews||{};
+  const sources=new Map();
+  let wanted='overview1';
+  function loadPlate(name){
+    wanted=name;
+    const source=studyFile(name);
+    if(previews[name])image.src=previews[name];
+    if(sources.get(name)?.naturalWidth){image.src=source;return;}
+    if(sources.has(name))return;
+    const photo=new Image();
+    sources.set(name,photo);photo.decoding='async';photo.fetchPriority=previews[name]?'low':'auto';
+    photo.onload=()=>{if(wanted===name&&image.isConnected)image.src=source;};
+    photo.onerror=()=>{sources.delete(name);};
+    photo.src=source;
+  }
+  loadPlate('overview1');
   const canvas=elem('canvas','ss44-gl',layer);canvas.setAttribute('aria-hidden','true');canvas.hidden=true;
   const stage=elem('svg','ss44-map',layer,true);stage.setAttribute('aria-hidden','true');
   const path=elem('path','',stage,true);
@@ -189,14 +205,14 @@ export function createScene(host,ctx){
   function setView(mode,instant=false){
     stopView();
     if(mode==='labels'){
-      labelsOn=!labelsOn;layer.toggleAttribute('data-no-labels',!labelsOn);return;
+      labelsOn=!labelsOn;layer.toggleAttribute('data-no-labels',!labelsOn);ctx.view?.({labels:labelsOn});return;
     }
     const from=[yaw,pitch,zoom,evening];
     const end=mode==='focus'?[yaw,pitch,zoom>1.1?1:1.85,evening]:
       mode==='top'?[0,48,1,evening]:mode==='evening'?[yaw,pitch,zoom,evening>.5?0:1]:[0,0,1,mode==='reset'?0:evening];
     if(mode!=='evening'&&mode!=='focus')viewMode=mode;
     if(!gpu&&mode==='top')end[0]=0;
-    const duration=instant||ctx.reduced?0:340,started=performance.now();
+    const duration=instant||ctx.reduced||slowRenderer?0:210,started=performance.now();
     function tween(now){
       if(disposed)return;
       const f=duration?clamp((now-started)/duration,0,1):1,k=f*f*(3-2*f);
@@ -283,10 +299,64 @@ export function createScene(host,ctx){
     });
   }
   let fallbackKey='overview1',flatBounds=[0,0,1,1];
+  // Reuse views rendered from this exact model where WebGL is unavailable
+  // or misses the interaction budget. Per-frame anchors remain selectable.
+  const frames=elem('canvas','ss44-film',poster);
+  frames.hidden=true;
+  frames.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+  let film=null,desired=0,slowRenderer=!!ctx.lightweight,motionEntry=null;
+  let checking=false,slowCount=0,filmStep=-1,frameCanvas,watch=0;
+  function warmMotion(){
+    if(desired===beds||disposed||navigator.connection?.saveData)return;
+    const slot=desired=beds,source=new Image();
+    source.decoding='async';
+    const ready=new Promise((ok,no)=>{source.onload=async()=>{try{await source.decode?.()}catch{}ok()};source.onerror=no;});
+    source.src=studyFile('motion'+slot);
+    Promise.all([import('./room-keyframes.js?v=54'),ready]).then(([info])=>{
+      if(disposed||slot!==desired||slot!==beds)return;
+      const {cols,rows,width,height,ids,points}=info.default;
+      if(!source.naturalWidth||!points[slot-1]||source.naturalWidth!==width*cols)return;
+      frames.width=width;frames.height=height;
+      frameCanvas=frames.getContext('2d',{alpha:true,desynchronized:true});
+      if(!frameCanvas)return;
+      film={slot,source,cols,width,height,ids,points:points[slot-1]};
+      filmStep=-1;last='';if(!host.hidden)draw();
+    }).catch(()=>{if(!disposed)desired=-slot;});
+  }
+  // Measure actual presentation over two animation frames. Never classify
+  // hardware by brand. Hysteresis avoids bouncing between rendering paths.
+  function checkPresentation(){
+    if(checking||slowRenderer||disposed||host.hidden||document.hidden)return;
+    checking=true;const start=performance.now();
+    watch=requestAnimationFrame(()=>{watch=requestAnimationFrame(()=>{
+      checking=false;if(disposed||document.hidden||host.hidden)return;
+      const cost=performance.now()-start;
+      slowCount=cost>90?slowCount+1:Math.max(0,slowCount-1);
+      if(slowCount>=2||cost>235){
+        slowRenderer=true;layer.dataset.adaptive='true';document.documentElement.classList.add('st-efficient');warmMotion();last='';draw();
+      }
+    });});
+  }
   function staticView(){
+    const useKeyframes=film?.slot===beds&&pitch<33&&t>.002&&t<.998&&zoom<=1.001;
+    if(useKeyframes){
+      const n=Math.round(t*(film.points.length-1)),{width,height,cols,source}=film;
+      const pw=Math.min(w*1.04,h*width/height),ph=pw*height/width;
+      if(filmStep!==n){
+        frameCanvas.clearRect(0,0,width,height);
+        frameCanvas.drawImage(source,(n%cols)*width,Math.floor(n/cols)*height,width,height,0,0,width,height);
+        filmStep=n;layer.dataset.study='motion'+beds;layer.dataset.motionFrame=String(n);
+      }
+      motionEntry=film.points[n];frames.hidden=false;image.hidden=true;
+      flatBounds=[(w-pw)/2,(h-ph)/2,pw,ph];
+      Object.assign(poster.style,{left:flatBounds[0]+'px',top:flatBounds[1]+'px',width:pw+'px',height:ph+'px'});
+      path.style.display='none';engineer.root.style.display='none';
+      return;
+    }
+    motionEntry=null;frames.hidden=true;image.hidden=false;filmStep=-1;
     const key=(t>.30&&t<.81?'layers':pitch>=33?'top':'overview')+beds;
-    if(fallbackKey!==key){
-      fallbackKey=key;image.src=studyFile(key);layer.dataset.study=key;
+    if(fallbackKey!==key||layer.dataset.study!==key){
+      fallbackKey=key;loadPlate(key);layer.dataset.study=key;
     }
     const pw=Math.min(w*1.04,h*1080/766),ph=pw*766/1080;
     const [cx,cy]=plotted[key][selected]||[.5,.5];
@@ -298,7 +368,11 @@ export function createScene(host,ctx){
     path.style.display='none';engineer.root.style.display='none';
   }
   function point(id){
-    if(gpu)return gpu.point(id);
+    if(gpu&&!canvas.hidden)return gpu.point(id);
+    if(motionEntry){
+      const a=motionEntry[film.ids.indexOf(id)];
+      if(a)return [flatBounds[0]+a[0]*flatBounds[2]/1000,flatBounds[1]+a[1]*flatBounds[3]/1000];
+    }
     if(plotted[fallbackKey]?.[id]){
       const [x,y]=plotted[fallbackKey][id];return [flatBounds[0]+x*flatBounds[2],flatBounds[1]+y*flatBounds[3]];
     }
@@ -308,25 +382,27 @@ export function createScene(host,ctx){
   function fallback(){
     if(disposed)return;
     gpu?.destroy();gpu=null;poster.hidden=false;canvas.hidden=true;
-    layer.dataset.mode='tour';describe();ctx.mode?.('tour');last='';draw();
+    layer.dataset.mode='tour';describe();ctx.mode?.('tour');last='';warmMotion();draw();
   }
   function draw(){
     if(disposed||suspended||w<2||h<2)return;
-    const key=[t,selected,yaw,pitch,w,h,!!gpu,beds,zoom,evening].join('/');
+    const useGPU=gpu&&(!slowRenderer||viewMode==='manual'||!ctx.tour?.());
+    if((slowRenderer||!gpu&&layer.dataset.mode==='tour')&&Math.abs(desired)!==beds)warmMotion();
+    const key=[t,selected,yaw,pitch,w,h,!!useGPU,beds,zoom,evening].join('/');
     if(key===last)return;
     last=key;
-    if(gpu){
+    if(useGPU){
       try{
-        gpu.render(t,selected,yaw,pitch,{beds,zoom,evening});
+        checkPresentation();gpu.render(t,selected,yaw,pitch,{beds,zoom,evening});
         // Do not expose an uninitialized or zero-size drawing buffer.
-        if(gpu&&layer.dataset.mode!=='3d'){
+        if(gpu&&(canvas.hidden||layer.dataset.mode!=='3d')){
           poster.hidden=true;canvas.hidden=false;path.style.display='none';
           engineer.root.style.display='none';layer.dataset.mode='3d';
           describe();ctx.mode?.('3d');
         }
       }catch{fallback();return;}
     }else{
-      // A traced architecture tour on devices without a 3D context.
+      if(poster.hidden||!canvas.hidden){poster.hidden=false;canvas.hidden=true;}
       staticView();
       const sweep=500-500*Math.cos(2*Math.PI*t);
       path.setAttribute('stroke-dasharray',sweep.toFixed(2)+' 1000');
@@ -374,7 +450,12 @@ export function createScene(host,ctx){
     last='';draw();
   }
   function render(frame,selection,values){
-    t=clamp(Number(frame)||0,0,LAST)/LAST;
+    if(!attempt&&!readyTimer)scheduleRenderer();
+    const nextFrame=clamp(Number(frame)||0,0,LAST)/LAST;
+    if(slowRenderer&&ctx.tour?.()&&viewMode==='manual'&&nextFrame!==t){
+      viewMode='overview';yaw=0;pitch=0;zoom=1;evening=0;
+    }
+    t=nextFrame;
     const next=Object.hasOwn(names,selection)?selection:'linen';
     const newBeds=values?.beds===2?2:1;
     if(beds!==newBeds){beds=newBeds;layer.dataset.beds=String(beds);}
@@ -409,9 +490,16 @@ export function createScene(host,ctx){
       if(e.pointerType!=='mouse'&&Math.abs(dy)*1.15>Math.abs(dx)){drag=null;return;}
       drag.active=true;layer.classList.add('is-drag');ctx.interrupt?.();
     }
-    if(gpu)rotate(drag.yaw-dx*135/w,drag.pitch+dy*53/h);
+    if(gpu){
+      drag.next=[drag.yaw-dx*135/w,drag.pitch+dy*53/h];
+      if(!drag.job)drag.job=requestAnimationFrame(()=>{if(!drag?.next)return;drag.job=0;rotate(...drag.next);drag.next=null;});
+    }
   });
-  function stop(){drag=null;layer.classList.remove('is-drag');}
+  function stop(){
+    if(drag?.job)cancelAnimationFrame(drag.job);
+    if(drag?.next&&!disposed)rotate(...drag.next);
+    drag=null;layer.classList.remove('is-drag');
+  }
   layer.addEventListener('pointerup',e=>{
     if(!drag||drag.id!==e.pointerId)return;
     const state=drag;stop();
@@ -421,7 +509,7 @@ export function createScene(host,ctx){
     }
     if(Math.hypot(e.clientX-state.x,e.clientY-state.y)>7)return;
     const rect=layer.getBoundingClientRect(),x=(e.clientX-rect.left)*w/rect.width,y=(e.clientY-rect.top)*h/rect.height;
-    if(gpu)pick(gpu.pick(x,y));
+    if(gpu&&!canvas.hidden)pick(gpu.pick(x,y));
     else{
       const distances=Object.keys(names).map(id=>{const [px,py]=point(id);return [id,Math.hypot(px-x,py-y)];});
       distances.sort((a,b)=>a[1]-b[1]);if(distances[0]&&distances[0][1]<Math.max(32,w*.074))pick(distances[0][0]);
@@ -440,19 +528,36 @@ export function createScene(host,ctx){
   layer.addEventListener('dblclick',e=>{if(!e.target.closest('button,a')){ctx.interrupt?.();setView('reset');}});
   function destroy(){
     if(disposed)return;
-    disposed=true;stopView();stop();
+    disposed=true;cancelAnimationFrame(readyTimer);cancelAnimationFrame(watch);film=null;motionEntry=null;stopView();stop();
     if(gpu)gpu.destroy();
     else if(gl&&!gl.isContextLost())gl.getExtension('WEBGL_lose_context')?.loseContext();
-    gpu=null;layer.remove();
+    gpu=null;sources.clear();layer.remove();
   }
-  resize();
-  let gl;
-  try{gl=canvas.getContext('webgl2',{alpha:true,depth:true,stencil:false,antialias:true,powerPreference:'low-power',preserveDrawingBuffer:false});}catch{}
-  if(gl)import('./studio-suite.gpu.js?v=51').then(module=>{
-    if(disposed)return;
-    if(gl.isContextLost()){fallback();return;}
-    gpu=module.mount(canvas,gl,fallback);resize();
-  }).catch(fallback);
-  else fallback();
+  let gl,attempt=0,readyTimer=0;
+  function startRenderer(){
+    if(disposed||attempt||host.hidden||document.hidden)return;
+    attempt++;
+    try{if(!ctx.lightweight)gl=canvas.getContext('webgl2',{alpha:true,depth:true,stencil:false,antialias:true,powerPreference:'low-power',preserveDrawingBuffer:false});}catch{}
+    if(!gl){fallback();return;}
+    import('./studio-suite.gpu.js?v=54').then(module=>{
+      if(disposed)return;
+      if(gl.isContextLost()){fallback();return;}
+      const build=()=>{
+        if(disposed)return;
+        try{gpu=module.mount(canvas,gl,fallback);last='';resize();}catch{fallback();}
+      };
+      if('requestIdleCallback'in window)window.requestIdleCallback(build,{timeout:480});else setTimeout(build,16);
+    }).catch(fallback);
+  }
+  function scheduleRenderer(){
+    if(disposed||attempt||readyTimer||host.hidden)return;
+    // Let the visible, selectable room and all chapter buttons paint before
+    // creating a GPU context, which can be slow in an embedded browser.
+    readyTimer=requestAnimationFrame(()=>{readyTimer=requestAnimationFrame(()=>{
+      readyTimer=0;
+      if('requestIdleCallback'in window)window.requestIdleCallback(startRenderer,{timeout:600});else setTimeout(startRenderer,80);
+    });});
+  }
+  resize();scheduleRenderer();
   return {render,resize,setLanguage,setView,destroy};
 }

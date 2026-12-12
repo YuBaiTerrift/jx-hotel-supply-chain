@@ -269,10 +269,11 @@ export function createScene(host, ctx) {
   }
   function resize(){
     if(dead)return;
-    const box=host.getBoundingClientRect();
-    w=Math.round(host.clientWidth||box.width);h=Math.round(host.clientHeight||box.height);
+    const nw=Math.round(host.clientWidth),nh=Math.round(host.clientHeight);
+    if(nw===w&&nh===h&&dpr===pin(window.devicePixelRatio||1,.5,min(1.55,1500/max(w,h))))return;
+    w=nw;h=nh;
     if(w<2||h<2)return;
-    dpr=pin(window.devicePixelRatio||1,.5,min(2,1900/max(w,h)));
+    dpr=pin(window.devicePixelRatio||1,.5,min(1.55,1500/max(w,h)));
     const fw=min(w,h*1.95),fh=min(h,w*.88);
     s=pin(min(fw/540,fh/375),.79,1.24);
     measureLabels(fw,fh);

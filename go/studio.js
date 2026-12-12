@@ -1,12 +1,12 @@
-import {setupRoom} from './room-controls.js?v=52';
-import {connectScroll} from './studio-scrub.js?v=46';
+import {setupRoom} from './room-controls.js?v=54';
+import {connectScroll} from './studio-scrub.js?v=54';
 import {directory,projectLink} from './studio-links.js?v=52';
 
 import {modules,cities,details,phases,phaseAt,parseView,shareURL,stepFrame,limitFrame,LAST,speedFor} from './studio-core.js?v=51';
 const loadScene=[
- ()=>import('./studio-suite.js?v=51'),
- ()=>import('./studio-region.js?v=48'),
- ()=>import('./studio-craft.js?v=51')
+ ()=>import('./studio-suite.js?v=54'),
+ ()=>import('./studio-region.js?v=54'),
+ ()=>import('./studio-craft.js?v=54')
 ];
 function startStudio(){
  const get=id=>document.getElementById(id),root=get('main'),host=get('stHost'),layout=root.querySelector('.st-layout');
@@ -19,6 +19,11 @@ function startStudio(){
  const procurement=()=>window.JXProcurementV35;
  const draftKey='jx-procurement-draft-v2';
  const initial=parseView(location.href);
+ // An incoming fragment can focus a tab without keyboard input. Show focus
+ // rings again as soon as the keyboard is used, including switch devices.
+ const keyboard=event=>{if(event.key==='Tab'||event.key.startsWith('Arrow'))root.classList.add('st-keys');};
+ window.addEventListener('keydown',keyboard,{capture:true});
+ root.addEventListener('pointerdown',()=>root.classList.remove('st-keys'),{passive:true});
  let en=document.documentElement.lang==='en', chapter=initial.chapter, picks=initial.picks;
  const levels=Object.fromEntries(Object.entries(details).map(([k,v])=>[k,v[0]]));
  levels[picks[2]]=initial.level;
@@ -33,13 +38,18 @@ function startStudio(){
  let rate=1,tickId=0,lastTime=0,resizeId=0,noticeId=0;
  let phaseButtons=[],scrub=null;
  const query=new URL(location.href).searchParams;
- const productOrder=Object.keys(details);
- const isTour=query.get('tour')==='1';
+ let isTour=query.get('tour')!=='0';
+ const cached=new Map();
+ const stepLines=[...get('stMeter').children];
+ const chapterNo=get('stPartIndex'),modeButton=get('stTour');
+ let lastStep=-1,swapId=0,saveTimer=0;
+ const motionBudget=!!(navigator.connection?.saveData||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2||navigator.deviceMemory&&navigator.deviceMemory<=2);
  root.classList.toggle('st-practical',!isTour);
  root.classList.toggle('st-tour',isTour);
  const compactSite=!!window.JXPublicMobile;
  let chosenCity=cities.find(c=>c[0]===query.get('projectCity'))?.[0]||'';
  if(query.has('city')&&initial.chapter===1)chosenCity=picks[1];
+ if(initial.chapter===0&&details[picks[0]]&&!query.has('detail'))picks[2]=picks[0];
  if(chosenCity)picks[1]=chosenCity;
  const active=()=>picks[chapter];
  const phaseKey=()=>chapter===0?'suite':chapter===1?'region':active();
@@ -60,7 +70,7 @@ function startStudio(){
  }
  function where(){return chapter===1?active():chosenCity;}
  function sync(){scrub?.sync(...pos());}
- function pos(){return [chapter===2?2+productOrder.indexOf(active()):chapter,positions[chapter]];}
+ function pos(){return [chapter,positions[chapter]];}
  function pauseMotion(){scrub?.stop();stop();}
  const links=directory(suppliers,{
    active,select,pick,pause:pauseMotion,en:()=>en,chapter:()=>chapter,city:where,still:prefersStill,
@@ -81,14 +91,14 @@ function startStudio(){
  function pick(id,el){
    if(!list.some(item=>item.id===id))return;
    pauseMotion();select(id,false);
-   if(chapter===1){chosenCity=id;if(isTour)links.show(id);}
-   else if(isTour||chapter===2&&el?.classList?.contains('sc44-brand'))links.open(id,el||get('stProfile'));
+   if(chapter===1){chosenCity=id;}
+   else if(chapter===2&&el?.classList?.contains('sc44-brand'))links.open(id,el||get('stProfile'));
    saveView();
  }
  function pageLink(currentOrigin=false){
    const u=new URL(shareURL(location.origin,en?'en':'zh',chapter,picks,positions[chapter],levels));
    if(chosenCity&&chapter!==1)u.searchParams.set('projectCity',chosenCity);
-   if(isTour)u.searchParams.set('tour','1');
+   if(!isTour)u.searchParams.set('tour','0');
    if(compactSite)u.pathname=location.pathname;
    controls.params(u);
    if(!currentOrigin){
@@ -99,7 +109,7 @@ function startStudio(){
    return u;
  }
  function saveView(){
-   if(!isTour&&list.length&&current()){
+   if(list.length&&current()){
      const url=pageLink(true);
      try{history.replaceState(history.state,'',url.pathname+url.search+url.hash);}catch{}
    }
@@ -149,7 +159,7 @@ function startStudio(){
    const profile=get('stProfile');
    profile.href=links.url(id);
    profile.querySelector('small').textContent=chapter===1?say('项目选品','Project sourcing'):say('供应商','Supplier');
-   get('stRequest').href=projectLink('/hotel?view=request#lead',where(),en);
+   get('stRequest').href=window.JXI18n.link(projectLink('/hotel?view=request#lead',where(),en));
    get('stAlt').textContent=chapter===1?say('登记需求','Enquire'):say('申请寄样','Request sample');
    if(chapter!==1){
      const s=suppliers.get(id),brand=s?.brand?.[en?'en':'zh']||s?.name||item.label;
@@ -193,7 +203,14 @@ function startStudio(){
    for(const a of root.querySelectorAll('[data-st-route]'))a.href=window.JXI18n?.link(a.href)||a.href;
    document.title=say('探索样板间 · 江西酒店供应链服务中心','Interactive suite · Jiangxi Hotel Supply Chain');
    updateExpandLabel();
-   get('stTour').textContent=isTour?say('自由选配','Planner'):say('滚动演示','Scroll tour');
+   modeButton.textContent=isTour?say('自由选配','Planner'):say('滑动播放','Scroll tour');
+   chapterNo.textContent='0'+(chapter+1)+' / 03';
+   root.setAttribute('data-chapter',String(chapter+1));
+   for(let i=0;i<stepLines.length;i++){
+     stepLines[i].classList.toggle('current',i===chapter);
+     stepLines[i].style.transform=i<chapter?'scaleX(1)':'scaleX(0)';
+   }
+   lastStep=-1;
    setLabels(get('stTour'),get('stTour').textContent);
    get('stTour').setAttribute('aria-pressed',String(isTour));
  }
@@ -202,6 +219,11 @@ function startStudio(){
    const frame=positions[chapter];
    if(scene)scene.render(frame,active(),{level:levels[active()]??50,beds:controls.settings.beds});
    if(chapter===0)controls.onFrame();
+   const pct=Math.round(frame/LAST*1000);
+   if(pct!==lastStep){
+     stepLines[chapter].style.transform='scaleX('+(.035+.965*pct/1000)+')';
+     lastStep=pct;
+   }
    range.setAttribute('aria-valuetext',Math.round(frame/LAST*100)+'%');
    range.value=String(frame+1);range.style.setProperty('--progress',frame/LAST*100+'%');
    meter.dataset.frame=String(frame+1).padStart(4,'0');
@@ -212,6 +234,7 @@ function startStudio(){
    setLabels(play,playing?say('暂停','Pause'):say('播放','Play'));
  }
  function stop(){
+   if(!playing&&!tickId)return;
    playing=false;cancelAnimationFrame(tickId);tickId=0;lastTime=0;updatePlay();
  }
  function canTick(){return playing&&visible&&!document.hidden&&!pausedByModal&&!!scene;}
@@ -226,7 +249,7 @@ function startStudio(){
    lastTime=now;
    const n=Math.floor(cursor);
    if(n!==positions[chapter]){positions[chapter]=n;draw();}
-   if(n>=LAST){stop();sync();}else schedule();
+   if(n>=LAST){stop();sync();saveView();}else schedule();
  }
  function run(replay=false){
    scrub?.stop();
@@ -238,6 +261,7 @@ function startStudio(){
    if(!list.some(o=>o.id===id))return;
    const changed=id!==active();pauseMotion();picks[chapter]=id;
    if(chapter===1)chosenCity=id;
+   if(chapter===0&&details[id])picks[2]=id;
    if(chapter===2&&changed){positions[chapter]=0;timeline();}
    updateInfo();draw();links.focus();
    if(changed)animateIn(get('stBrand'));
@@ -248,21 +272,42 @@ function startStudio(){
    resizeId=requestAnimationFrame(()=>{scene?.resize();if(scene)draw();});
  }
  async function mount(auto=false,continuous=false){
-   const version=++generation;controls.changeMode();
-   stop();scene?.destroy();scene=null;host.replaceChildren();
+   const version=++generation,section=chapter;
+   const existing=cached.get(section);
+   stop();scene=null;controls.changeMode();
+   for(const [i,item] of cached)item.container.hidden=i!==section;
    list=makeList();updateTitle();timeline();updateInfo();updatePlay();draw();links.track(list);links.focus(true);
-   get('stLoading').hidden=false;get('stFallback').hidden=true;
-   if(!continuous)animateIn(root.querySelector('.st-intro'));
+   get('stLoading').hidden=!!existing;get('stFallback').hidden=true;
    try{
-     const mod=await loadScene[chapter]();
+     let rec=existing;
+     if(!rec){
+       const mod=await loadScene[section]();
+       if(generation!==version)return;
+       const container=document.createElement('div');
+       container.className='st-mount';container.dataset.scene=String(section);
+       host.append(container);
+       rec={container,lang:en,mode:'pending',view:{}};
+       try{
+         rec.api=mod.createScene(container,{en,items:list,select:pick,href:id=>links.url(id),seek,interrupt:pauseMotion,
+           reduced:settings.matches,lightweight:motionBudget,tour:()=>isTour,
+           view:state=>{Object.assign(rec.view,state);if(chapter===section)controls.updateCamera(state);},
+           mode:kind=>{rec.mode=kind;if(chapter===section)controls.setMode(kind);}});
+         cached.set(section,rec);
+       }catch(e){container.remove();throw e;}
+     }
      if(generation!==version)return;
-     scene=mod.createScene(host,{en,items:list,select:pick,href:id=>links.url(id),seek,interrupt:pauseMotion,reduced:settings.matches,
-        view:state=>controls.updateCamera(state),mode:kind=>controls.setMode(kind)});
-     scene.resize();draw();if(!continuous)animateIn(host);
+     rec.container.hidden=false;
+     scene=rec.api;
+     if(rec.lang!==en){scene.setLanguage?.(en,list);rec.lang=en;}
+     controls.setMode(rec.mode);controls.updateCamera(rec.view);
+     scene.resize();draw();
+     if(!continuous&&!prefersStill()&&rec.container.animate)rec.container.animate([{opacity:.77},{opacity:1}],{duration:125});
      if((auto&&!prefersStill())||playing)run();
    }catch(err){
      if(generation!==version)return;
-     stop();console.error('Studio scene unavailable',err);
+     const bad=cached.get(section);
+     if(bad){bad.api?.destroy?.();bad.container.remove();cached.delete(section);}
+     scene=null;stop();console.warn('Room view unavailable',err);
      get('stFallback').hidden=false;
    }finally{if(generation===version)get('stLoading').hidden=true;}
  }
@@ -276,15 +321,39 @@ function startStudio(){
  function stream(index,f){
    const next=Math.min(2,index);
    if(next!==chapter){
-     chapter=next;
-     if(next===2)picks[2]=productOrder[index-2];
-     positions[next]=f;replaceChapter();mount(false,true);return;
-   }
-   if(next===2&&active()!==productOrder[index-2]){
-     picks[2]=productOrder[index-2];positions[2]=f;
-     timeline();updateInfo();links.focus();replaceChapter();draw();return;
-   }
-   if(positions[chapter]!==f){positions[chapter]=f;draw();}
+     chapter=next;positions[next]=f;replaceChapter();mount(false,true);
+   }else if(positions[chapter]!==f){positions[chapter]=f;draw();}
+   clearTimeout(saveTimer);saveTimer=window.setTimeout(saveView,175);
+ }
+ function bindTour(){
+   if(!isTour||scrub)return;
+   scrub=connectScroll(get('stJourney'),{
+     frame:stream,read:pos,still:prefersStill,pause:stop,count:3,
+     full:()=>document.body.classList.contains('st-expanded'),
+     blocked:()=>pausedByModal||document.body.classList.contains('st-expanded')
+   });
+ }
+ function changeMode(next,edit=false){
+   if(next===isTour)return;
+   pauseMotion();clearTimeout(saveTimer);
+   if(scrub){scrub.destroy();scrub=null;}
+   isTour=next;
+   root.classList.toggle('st-practical',!isTour);
+   root.classList.toggle('st-tour',isTour);
+   updateTitle();updateInfo();updatePlay();draw();
+   const stage=root.querySelector('.st-studio'),wide=document.body.classList.contains('st-expanded');
+   if(!wide)window.scrollTo({top:0,behavior:'instant'});else stage.scrollTop=0;
+   if(isTour)bindTour();
+   saveView();resize();
+   cancelAnimationFrame(swapId);
+   swapId=requestAnimationFrame(()=>{
+     if(edit&&!isTour&&innerWidth<=900){
+       const panel=get('room51');
+       panel.scrollIntoView({block:'start',behavior:'instant'});
+     }
+     if(edit&&!isTour){if(!matchMedia('(pointer:coarse)').matches)get('roomNumber').focus({preventScroll:true});}
+     else if(!edit)modeButton.focus({preventScroll:true});
+   });
  }
  function switchScene(index,record=true){
    pauseMotion();
@@ -339,11 +408,8 @@ function startStudio(){
    updateExpandLabel();resize();if(!wide)requestAnimationFrame(()=>scrub?.refresh());else sync();
  }
  const actions={
-   tour:()=>{
-     const url=pageLink(true);
-     if(isTour)url.searchParams.delete('tour');else url.searchParams.set('tour','1');
-     location.assign(url.href);
-   },
+   tour:()=>changeMode(!isTour),
+   edit:()=>changeMode(false,true),
    play:()=>{if(playing){stop();sync();}else run();},reset:()=>run(true),expand,share,copy,
    browse:()=>{if(chapter!==1)chooser();else links.show(where());},forward:()=>links.forward(),
    speed:()=>{rate=rate===1?1.5:rate===1.5?2:rate===2 ? .5 : 1;act('speed').textContent=rate+'×';},
@@ -389,6 +455,7 @@ function startStudio(){
    if(!scene?.setLanguage){mount(playing,true);return;}
    updateTitle();timeline();updateInfo();updatePlay();links.track(list);links.focus(true);
    scene.setLanguage(en,list);
+   if(cached.has(chapter))cached.get(chapter).lang=en;
    scene.resize();draw();
    // Remeasure once after localization, preserving the current camera and frame.
    if(!document.body.classList.contains('st-expanded'))scrub?.refresh();
@@ -409,18 +476,20 @@ function startStudio(){
  mount(false);
  // Load the other scenes' small controllers ahead of the first scroll.
  // WebGL and product photography are still requested only when selected.
- if(!navigator.connection?.saveData){
+ if(!motionBudget){
    const warm=()=>{for(const [i,load] of loadScene.entries())if(i!==chapter)load().catch(()=>{});};
    if('requestIdleCallback' in window)window.requestIdleCallback(warm,{timeout:1100});
    else window.setTimeout(warm,600);
  }
- if(isTour)scrub=connectScroll(get('stJourney'),{
-   frame:stream,read:pos,still:prefersStill,pause:stop,count:2+productOrder.length,
-   full:()=>document.body.classList.contains('st-expanded'),
-   blocked:()=>pausedByModal||document.body.classList.contains('st-expanded')
+ bindTour();
+ window.addEventListener('pagehide',e=>{
+   clearTimeout(saveTimer);cancelAnimationFrame(swapId);
+   if(e.persisted)return;
+   generation++;scrub?.destroy();scrub=null;observer.disconnect();
+   cached.forEach(rec=>rec.api?.destroy?.());cached.clear();
  });
  if(query.get('vendors')==='1'&&chapter===1)links.show(active());
- if(!isTour)saveView();
+ saveView();
 }
 if(document.readyState!=='complete'&&!window.JXProcurementV35)document.addEventListener('DOMContentLoaded',startStudio,{once:true});else startStudio();
 

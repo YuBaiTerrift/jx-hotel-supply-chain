@@ -70,7 +70,12 @@ export function createScene(host,ctx){
        if(!img.dataset.backup){img.dataset.backup='1';img.src=assets[id][3];}
        else {img.dataset.failed='1';if(photo===img)photoStatus();}
      };
-     img.src=assets[id][0];
+     const first=window.JXRoomPreviews?.[id];
+     if(first){
+       img.src=first;
+       const larger=new Image();larger.decoding='async';larger.fetchPriority='low';
+       larger.onload=()=>{if(!dead)img.src=assets[id][0];};larger.src=assets[id][0];
+     }else img.src=assets[id][0];
    }
    if(img!==photo){photo?.remove();root.insertBefore(img,canvas);photo=img;}
    photoStatus();
@@ -387,7 +392,7 @@ export function createScene(host,ctx){
  }
  function resize(){
    if(dead)return;
-   const ww=root.clientWidth,hh=root.clientHeight,dd=clamp(window.devicePixelRatio||1,1,2);
+   const ww=root.clientWidth,hh=root.clientHeight,dd=clamp(window.devicePixelRatio||1,1,ctx.lightweight?1:1.55);
    if(ww===w&&hh===h&&dd===dpr)return;
    w=ww;h=hh;dpr=dd;manual=grab=null;
    canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));

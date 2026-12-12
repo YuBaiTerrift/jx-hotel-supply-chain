@@ -3,6 +3,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const contrast = matchMedia('(forced-colors: active)');
   const connection = navigator.connection;
+  // Never spend a second full-screen animation loop on the interactive model.
+  if(document.body.classList.contains('jl-studio'))return;
   const small = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
   const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a,v));
   // Four optical depths, drawn just once. The main canvas only composites sprites.
