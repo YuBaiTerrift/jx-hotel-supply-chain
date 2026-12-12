@@ -89,7 +89,7 @@
    // scripts and never fetch a customer's document speculatively.
    if(!isStatic){
      if(!document.querySelector('.jl-hero'))return;
-     for(const path of ['/studio.js?v=59','/directory.js?v=51','/jx-hotel-supply-chain/go/vendor/procurement-v35/planner.js?v=50']){
+     for(const path of ['/studio.js?v=61','/directory.js?v=51','/jx-hotel-supply-chain/go/vendor/procurement-v35/planner.js?v=50']){
        const link=document.createElement('link');
        if(!link.relList?.supports?.('prefetch'))break;
        link.rel='prefetch';link.as='script';link.href=path;link.fetchPriority='low';document.head.append(link);

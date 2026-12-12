@@ -1,6 +1,6 @@
 import {sceneNote} from './studio-story.js?v=58';
 import {setupRoom} from './room-controls.js?v=60';
-import {connectScroll} from './studio-scrub.js?v=58';
+import {connectScroll} from './studio-scrub.js?v=61';
 import {directory,projectLink} from './studio-links.js?v=52';
 
 import {modules,cities,details,phases,chapterDurations,phaseAt,parseView,shareURL,stepFrame,limitFrame,LAST,speedFor} from './studio-core.js?v=58';

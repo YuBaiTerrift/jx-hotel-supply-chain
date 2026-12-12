@@ -26,14 +26,16 @@ export function connectScroll(el,settings){
  let track=scrollTrack(window.innerHeight,document.documentElement.clientWidth,settings.count);
  let job=0,time=0,target=0,value=0,pin=0,prevWidth=-1,prevHeight=0,settleUntil=0;
  let resizing=0,writing=false,anchored=true,lastY=0,rounding=0,expanded=false;
- let glide=null,gesture=null,wheelTime=-1000,wheelDir=0,lastWrite=0;
+ let glide=null,gesture=null,wheelTime=-1000,wheelDir=0,lastWrite=0,interacted=false;
  const visual=stage.querySelector('.st-visual');
  const scenes=()=>settings.landmarks?.()||[[0,247,478,817,LAST],[124,540,944],[98,459,849,LAST]];
  const pace=()=>Math.max(.5,Math.min(2,settings.pace?.()||1));
  function selectLandmark(dir,from){
    const markers=scenes().flatMap((frames,i)=>frames.map(f=>track.encode(i,f)));
    if(dir<0)markers.reverse();
-   return markers.find(mark=>(mark-from)*dir>9);
+   const section=track.decode(from)[0];
+   const tolerance=Math.max(10,(track.bounds[section+1]-track.bounds[section])*.035);
+   return markers.find(mark=>(mark-from)*dir>tolerance);
  }
  const exact=()=>{
    const [i,f]=settings.read();
@@ -58,7 +60,7 @@ export function connectScroll(el,settings){
  // Touch displacement provides immediate feedback. Once released the camera
  // continues to the next useful view instead of racing to the end of the tour.
  function glideTo(px,duration){
-   const from=value;stop();settings.pause();
+   interacted=true;const from=value;stop();settings.pause();
    if(settings.still()||Math.abs(px-from)<1){present(px,true);return;}
    settings.prepare?.(...track.decode(px));
    glide={from,to:px,start:performance.now(),duration:duration/pace()};
@@ -106,7 +108,7 @@ export function connectScroll(el,settings){
      if(Math.abs(dx)*1.08>=Math.abs(dy)||!e.cancelable){gesture=null;return;}
      const goal=selectLandmark(Math.sign(dy),gesture.from);
      if(goal===undefined){gesture=null;return;}
-     const keep=gesture;stop();gesture=keep;gesture.drag=true;settings.pause();
+     interacted=true;const keep=gesture;stop();gesture=keep;gesture.drag=true;settings.pause();
      value=target=gesture.from;motion(true);
    }
    if(e.cancelable)e.preventDefault();
@@ -187,7 +189,7 @@ export function connectScroll(el,settings){
      // it twice, before and after fonts load. The first genuine wheel, touch
      // or key event releases this guard synchronously via intent().
      const focusTab=document.activeElement?.matches('.st-tabs a');
-     if(document.readyState!=='complete'||performance.now()<settleUntil||Math.abs(now-lastY)<3||
+     if((!interacted&&document.readyState!=='complete')||performance.now()<settleUntil||Math.abs(now-lastY)<3||
         (focusTab&&Math.abs(now-lastY)<210)){writeY(lastY);return;}
      // Keep native keyboard, accessibility and browser scrollbar scrolling
      // functional even on webviews that never fire a pointer intent.
@@ -258,7 +260,7 @@ export function connectScroll(el,settings){
  function intent(){
    if(!track||settings.blocked()||resizing||expanded||sizeChanged())return;
    if(glide||gesture?.drag){stop();target=value;}
-   adoptFrame();anchored=false;
+   interacted=true;adoptFrame();anchored=false;
  }
  on(window,'wheel',e=>{
    if(!e.defaultPrevented&&!e.ctrlKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX))intent();
@@ -278,11 +280,16 @@ export function connectScroll(el,settings){
  on(visual,'touchcancel',touchEnd,{passive:true,capture:true});
  on(document,'visibilitychange',()=>{if(document.hidden)stop()});
  function sync(scene,frame){
+   interacted=true;
    if(settings.full()){expanded=true;stop();settleUntil=performance.now()+640;value=target=track.encode(scene,frame);}
    else follow(scene,frame);
  }
  layout(true);
- const align=()=>{if(!closed&&anchored&&!settings.full())layout(true);};
+ // Image decode and window.load may complete in the middle of the first
+ // swipe. Never re-anchor the camera after the visitor has taken control.
+ const align=()=>{
+   if(!closed&&!interacted&&!job&&!glide&&!gesture&&!settings.full()&&anchored&&!stage.hasAttribute('data-st-moving'))layout(true);
+ };
  if(document.readyState!=='complete')on(window,'load',()=>requestAnimationFrame(align),{once:true});
  function destroy(){
    if(closed)return;
