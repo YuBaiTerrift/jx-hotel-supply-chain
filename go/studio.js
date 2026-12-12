@@ -5,7 +5,7 @@ import {directory,projectLink} from './studio-links.js?v=52';
 
 import {modules,cities,details,phases,chapterDurations,phaseAt,parseView,shareURL,stepFrame,limitFrame,LAST,speedFor} from './studio-core.js?v=58';
 const loadScene=[
- ()=>import('./studio-suite.js?v=58'),
+ ()=>import('./studio-suite.js?v=59'),
  ()=>import('./studio-region.js?v=58'),
  ()=>import('./studio-craft.js?v=58')
 ];

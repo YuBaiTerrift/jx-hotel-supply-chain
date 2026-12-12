@@ -2,7 +2,10 @@
 // No playback element is inserted into the page. The canvas and hit-test
 // coordinates advance together only when the requested frame has decoded.
 import {pointsFor} from './room-motion-anchors.js?v=58';
-const source=(beds,n)=>new URL('./assets/sourcing/suite-motion-'+beds+'-'+n+'.mp4',import.meta.url).href;
+// Both public hosts use the same pre-rendered media. No account request,
+ // personal information or credentials are sent to the static asset host.
+const media=new URL(window.JXPublicMobile?.base?window.JXPublicMobile.base+'assets/sourcing/':'https://yubaiterrift.github.io/jx-hotel-supply-chain/go/assets/sourcing/',location.origin);
+const source=(beds,n)=>new URL('suite-motion-'+beds+'-'+n+'.mp4',media).href;
 const clips=6,count=70,hz=24;
 export function film(beds,notify,unavailable){
  const table=pointsFor(beds);
@@ -39,7 +42,8 @@ export function film(beds,notify,unavailable){
      if(!dead&&tiles.has(number)){record.ok=true;push();}
    };
    img.onerror=()=>{if(dead||!tiles.has(number))return;broken=true;releaseSheets();unavailable()};
-   img.src=new URL('./assets/sourcing/stage-hd-'+beds+'-'+number+'.webp',import.meta.url).href;
+   img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';
+   img.src=new URL('stage-hd-'+beds+'-'+number+'.webp',media).href;
    return record;
  }
  function fromSheet(d){
